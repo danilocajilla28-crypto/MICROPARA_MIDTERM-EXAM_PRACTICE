@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microbiology and Parasitology MIDTERM EXAM PRACTICE QUIZ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Base styles for the responsive and accessible design */
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Softer, complementary green gradient */
+            background: linear-gradient(135deg, #004d40, #5cd685);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem; /* Smaller padding on mobile */
+        }
+        .glass-container {
+            /* Glass UI base styles */
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem; /* Smaller padding on mobile */
+            width: 100%;
+            max-width: 800px;
+            color: #f0f9ff; /* Soft white text */
+        }
+        @media (min-width: 640px) { /* Tailwind 'sm' breakpoint */
+            body {
+                padding: 2rem;
+            }
+            .glass-container {
+                padding: 2.5rem; /* Larger padding on desktop */
+            }
+        }
+        .glass-button {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        .glass-button:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+        .glass-button:active {
+            transform: translateY(0);
+        }
+        .correct {
+            background-color: #10b981 !important; /* Calmer green for correct */
+            color: #064e3b !important;
+        }
+        .incorrect {
+            background-color: #f87171 !important; /* Soft red for incorrect */
+            color: #7f1d1d !important;
+        }
+        .disabled-button {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="selection:bg-emerald-300 selection:text-green-900">
+    <div class="glass-container flex flex-col items-center">
+        <h1 class="text-3xl sm:text-4xl font-bold mb-6 sm:mb-8 text-center drop-shadow-lg">Microbiology and Parasitology MIDTERM EXAM PRACTICE QUIZ</h1>
+
+        <!-- Quiz Item List (Default View) -->
+        <div id="item-list" class="w-full">
+            <h2 class="text-xl sm:text-2xl text-center mb-4">Select an Item to Start From (<span id="total-items-display">300</span> Total)</h2>
+            <div id="item-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2 mb-6 max-h-[70vh] overflow-y-auto p-2 rounded-lg bg-gray-800/20">
+                <!-- Item buttons will be generated here -->
+            </div>
+        </div>
+
+        <!-- Quiz Application (Hidden by default) -->
+        <div id="quiz-app" class="w-full hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-lg sm:text-xl font-bold">Item <span id="item-number">1</span></h2>
+                <div class="text-lg sm:text-xl font-bold">Score: <span id="score">0</span></div>
+            </div>
+
+            <div id="question-card" class="bg-gray-800/20 p-4 sm:p-6 rounded-xl shadow-inner mb-6">
+                <p id="question-text" class="text-base sm:text-xl font-medium mb-4 sm:mb-6 leading-relaxed">Question text goes here.</p>
+                <div id="options-container" class="space-y-3 sm:space-y-4">
+                    <!-- Options will be injected here by JS -->
+                </div>
+            </div>
+
+            <p id="feedback-text" class="text-center font-bold text-base sm:text-lg mb-4 hidden"></p>
+            
+            <div class="flex justify-center space-x-4">
+                <button id="next-button" onclick="loadNextQuestion()" class="glass-button px-5 py-2 sm:px-6 sm:py-3 rounded-full text-base sm:text-lg font-semibold shadow-lg hidden">Next Item (Enter)</button>
+                <button id="reset-button" onclick="showItemList()" class="glass-button px-5 py-2 sm:px-6 sm:py-3 rounded-full text-base sm:text-lg font-semibold shadow-lg hidden">Back to Item List</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+    {
+        "id": 1,
+        "question": "The course BIO 313 provides an in-depth review of which two intertwined fields?",
+        "options": ["A. Biochemistry and Genetics", "B. Microbiology and Immunology", "C. Microbiology and Parasitology", "D. Virology and Bacteriology"],
+        "correctAnswer": "C. Microbiology and Parasitology"
+    },
+    {
+        "id": 2,
+        "question": "What is the study of microorganisms, which are too small to be seen with the naked eye?",
+        "options": ["A. Parasitology", "B. Mycology", "C. Microbiology", "D. Phycology"],
+        "correctAnswer": "C. Microbiology"
+    },
+    {
+        "id": 3,
+        "question": "What specific area does parasitology focus on?",
+        "options": ["A. Bacteria and archaea", "B. Fungi and algae", "C. Viruses and prions", "D. Parasites and their relationship with their hosts"],
+        "correctAnswer": "D. Parasites and their relationship with their hosts"
+    },
+    {
+        "id": 4,
+        "question": "What term refers to the collective genetic material of all microorganisms that live in a specific environment, such as the human body?",
+        "options": ["A. Microbiota", "B. Dysbiosis", "C. Microbiome", "D. Normal Flora"],
+        "correctAnswer": "C. Microbiome"
+    },
+    {
+        "id": 5,
+        "question": "Which of the following is an example of a microorganism included in the microbiome?",
+        "options": ["A. Archaea", "B. Helminths", "C. Arthropods", "D. Prions"],
+        "correctAnswer": "A. Archaea"
+    },
+    {
+        "id": 6,
+        "question": "Which type of microbiota is consistently found in healthy individuals and contributes to normal physiological functions?",
+        "options": ["A. Transient Microbiota", "B. Pathogenic Microbiota", "C. Normal Microbiota (Normal Flora)", "D. Environmental Microbiota"],
+        "correctAnswer": "C. Normal Microbiota (Normal Flora)"
+    },
+    {
+        "id": 7,
+        "question": "Microbes that are only temporarily present and can be eliminated by the immune system or environmental changes are known as what?",
+        "options": ["A. Normal Microbiota", "B. Transient Microbiota", "C. Commensal Microbiota", "D. Opportunistic Pathogens"],
+        "correctAnswer": "B. Transient Microbiota"
+    },
+    {
+        "id": 8,
+        "question": "What is one of the crucial functions of the gut microbiome, as mentioned in the review?",
+        "options": ["A. Wound healing", "B. Protection against cold sores", "C. Digestion", "D. Gene therapy"],
+        "correctAnswer": "C. Digestion"
+    },
+    {
+        "id": 9,
+        "question": "An imbalance in the gut microbiome, known as dysbiosis, is linked to which of the following diseases?",
+        "options": ["A. Syphilis", "B. Inflammatory bowel disease", "C. Smallpox", "D. Rabies"],
+        "correctAnswer": "B. Inflammatory bowel disease"
+    },
+    {
+        "id": 10,
+        "question": "What function does the skin microbiome perform?",
+        "options": ["A. Vitamin synthesis", "B. Maintaining oral health", "C. Protection against pathogens", "D. Metabolizing complex carbohydrates"],
+        "correctAnswer": "C. Protection against pathogens"
+    },
+    {
+        "id": 11,
+        "question": "How does the microbiome contribute to the immune system?",
+        "options": ["A. By producing antibiotics", "B. By directly destroying pathogens", "C. By training the immune system to differentiate between harmful and harmless agents", "D. By initiating the inflammatory response"],
+        "correctAnswer": "C. By training the immune system to differentiate between harmful and harmless agents"
+    },
+    {
+        "id": 12,
+        "question": "The metabolism and nutrition function of the microbiota involves metabolizing complex carbohydrates into what?",
+        "options": ["A. B vitamins", "B. Short-chain fatty acids (SCFAs)", "C. Peptidoglycan", "D. Sterols"],
+        "correctAnswer": "B. Short-chain fatty acids (SCFAs)"
+    },
+    {
+        "id": 13,
+        "question": "What was the landmark initiative launched in 2007 that characterized microbial communities at various body sites?",
+        "options": ["A. Koch's Postulates Initiative", "B. The Germ Theory Project", "C. The Human Microbiome Project", "D. The Binomial Nomenclature Project"],
+        "correctAnswer": "C. The Human Microbiome Project"
+    },
+    {
+        "id": 14,
+        "question": "What is the scientific system for naming organisms to ensure each has a unique, universally accepted name?",
+        "options": ["A. Taxonomy", "B. Classification", "C. Hierarchy", "D. Nomenclature"],
+        "correctAnswer": "D. Nomenclature"
+    },
+    {
+        "id": 15,
+        "question": "What is the name of the two-part Latin naming system developed by Carl Linnaeus?",
+        "options": ["A. Taxonomic Hierarchy", "B. Binomial Nomenclature", "C. Five-Kingdom System", "D. Domain Classification"],
+        "correctAnswer": "B. Binomial Nomenclature"
+    },
+    {
+        "id": 16,
+        "question": "In binomial nomenclature, which part of the name is capitalized, and how are both parts typically written?",
+        "options": ["A. The species name is capitalized, and both are bolded.", "B. The genus name is capitalized, and both are underlined.", "C. The genus name is capitalized, and both are italicized (e.g., Homo sapiens).", "D. The species name is capitalized, and both are italicized."],
+        "correctAnswer": "C. The genus name is capitalized, and both are italicized (e.g., Homo sapiens)."
+    },
+    {
+        "id": 17,
+        "question": "Which classification system, proposed by Robert Whittaker in 1969, was widely accepted before the modern three-domain system?",
+        "options": ["A. Taxonomic Hierarchy", "B. Seven-Kingdom System", "C. Five-Kingdom System", "D. Binomial Nomenclature"],
+        "correctAnswer": "C. Five-Kingdom System"
+    },
+    {
+        "id": 18,
+        "question": "In the Taxonomic Hierarchy, which level is the most general?",
+        "options": ["A. Genus", "B. Species", "C. Domain", "D. Kingdom"],
+        "correctAnswer": "C. Domain"
+    },
+    {
+        "id": 19,
+        "question": "Which kingdom in the Five-Kingdom System consists of all prokaryotes (bacteria and cyanobacteria)?",
+        "options": ["A. Protista", "B. Fungi", "C. Monera", "D. Plantae"],
+        "correctAnswer": "C. Monera"
+    },
+    {
+        "id": 20,
+        "question": "Which kingdom consists of unicellular eukaryotes like protozoa and algae?",
+        "options": ["A. Monera", "B. Protista", "C. Fungi", "D. Animalia"],
+        "correctAnswer": "B. Protista"
+    },
+    {
+        "id": 21,
+        "question": "The kingdom Plantae includes organisms that are multicellular and perform what process?",
+        "options": ["A. Ingestion", "B. Absorption", "C. Decomposition", "D. Photosynthetic"],
+        "correctAnswer": "D. Photosynthetic"
+    },
+    {
+        "id": 22,
+        "question": "What is the specialized field of microbiology that focuses on eukaryotic organisms with cell walls of chitin?",
+        "options": ["A. Phycology", "B. Bacteriology", "C. Mycology", "D. Parasitology"],
+        "correctAnswer": "C. Mycology"
+    },
+    {
+        "id": 23,
+        "question": "Fungi can be unicellular (yeasts) or multicellular (molds) and are essential for what environmental role?",
+        "options": ["A. Oxygen production", "B. Nitrogen fixation", "C. Decomposition", "D. Disease transmission"],
+        "correctAnswer": "C. Decomposition"
+    },
+    {
+        "id": 24,
+        "question": "The field of Parasitology focuses on parasites, particularly the eukaryotic, unicellular organisms known as what?",
+        "options": ["A. Bacteria", "B. Viruses", "C. Protozoa", "D. Helminths"],
+        "correctAnswer": "C. Protozoa"
+    },
+    {
+        "id": 25,
+        "question": "Protozoa are characterized by lacking cell walls and being motile, using structures such as pseudopods, cilia, or what other structure?",
+        "options": ["A. Archaella", "B. Flagella", "C. Axial filaments", "D. Pili"],
+        "correctAnswer": "B. Flagella"
+    },
+    {
+        "id": 26,
+        "question": "What specialized field is the study of acellular entities that are obligate intracellular parasites?",
+        "options": ["A. Bacteriology", "B. Virology", "C. Mycology", "D. Phycology"],
+        "correctAnswer": "B. Virology"
+    },
+    {
+        "id": 27,
+        "question": "What structures make up a virus?",
+        "options": ["A. DNA or RNA surrounded by a cell wall.", "B. A core of either DNA or RNA surrounded by a protein coat (capsid)", "C. Peptidoglycan and a plasma membrane.", "D. Cellulose and chlorophyll."],
+        "correctAnswer": "B. A core of either DNA or RNA surrounded by a protein coat (capsid)"
+    },
+    {
+        "id": 28,
+        "question": "Bacteriology focuses on which type of organism that has cell walls of peptidoglycan and reproduces by binary fission?",
+        "options": ["A. Prokaryotic, unicellular organisms", "B. Eukaryotic, multicellular organisms", "C. Acellular entities", "D. Extremophiles"],
+        "correctAnswer": "A. Prokaryotic, unicellular organisms"
+    },
+    {
+        "id": 29,
+        "question": "Which type of prokaryotic, unicellular organism is distinct from bacteria because its cell walls lack peptidoglycan?",
+        "options": ["A. Protozoa", "B. Archaea", "C. Fungi", "D. Algae"],
+        "correctAnswer": "B. Archaea"
+    },
+    {
+        "id": 30,
+        "question": "Archaea are often known as what, due to their tendency to live in harsh environments?",
+        "options": ["A. Normal Flora", "B. Extremophiles", "C. Pathogens", "D. Animalcules"],
+        "correctAnswer": "B. Extremophiles"
+    },
+    {
+        "id": 31,
+        "question": "What is the study of eukaryotic, photosynthetic organisms with cell walls of cellulose?",
+        "options": ["A. Bacteriology", "B. Phycology", "C. Parasitology", "D. Virology"],
+        "correctAnswer": "B. Phycology"
+    },
+    {
+        "id": 32,
+        "question": "Algae are found in aquatic and soil environments and are the base of many aquatic what?",
+        "options": ["A. Food chains", "B. Symbiotic relationships", "C. Disease outbreaks", "D. Biofilms"],
+        "correctAnswer": "A. Food chains"
+    },
+    {
+        "id": 33,
+        "question": "Who was the first to publish detailed drawings of microorganisms in his book Micrographia and coined the term \"cell\"?",
+        "options": ["A. Louis Pasteur", "B. Anton van Leeuwenhoek", "C. Robert Hooke", "D. Robert Koch"],
+        "correctAnswer": "C. Robert Hooke"
+    },
+    {
+        "id": 34,
+        "question": "Who is considered the \"Father of Microbiology\" for being the first to observe live microorganisms, which he called \"animalcules\"?",
+        "options": ["A. Louis Pasteur", "B. Anton van Leeuwenhoek", "C. Edward Jenner", "D. Paul Ehrlich"],
+        "correctAnswer": "B. Anton van Leeuwenhoek"
+    },
+    {
+        "id": 35,
+        "question": "The early discoveries by Hooke and Leeuwenhoek led to a major scientific debate between Spontaneous Generation and what other hypothesis?",
+        "options": ["A. Gene Therapy", "B. Germ Theory", "C. Aseptic Technique", "D. Biogenesis"],
+        "correctAnswer": "D. Biogenesis"
+    },
+    {
+        "id": 36,
+        "question": "What was the widely held belief that living organisms could arise spontaneously from nonliving matter?",
+        "options": ["A. Biogenesis", "B. Spontaneous Generation", "C. Chemotherapy", "D. Lysogeny"],
+        "correctAnswer": "B. Spontaneous Generation"
+    },
+    {
+        "id": 37,
+        "question": "Which early opponent of spontaneous generation used an experiment with jars of meat and gauze to show that maggots developed from eggs laid by flies?",
+        "options": ["A. Louis Pasteur", "B. Robert Hooke", "C. Francesco Redi", "D. Joseph Lister"],
+        "correctAnswer": "C. Francesco Redi"
+    },
+    {
+        "id": 38,
+        "question": "Who definitively disproved spontaneous generation with his famous swan-neck flask experiment?",
+        "options": ["A. Louis Pasteur", "B. Robert Koch", "C. Alexander Fleming", "D. Edward Jenner"],
+        "correctAnswer": "A. Louis Pasteur"
+    },
+    {
+        "id": 39,
+        "question": "Louis Pasteur's swan-neck flask experiment laid the foundation for what crucial set of laboratory and medical practices?",
+        "options": ["A. Binomial Nomenclature", "B. Germ Theory", "C. Aseptic techniques", "D. Koch's Postulates"],
+        "correctAnswer": "C. Aseptic techniques"
+    },
+    {
+        "id": 40,
+        "question": "The First Golden Age of Microbiology (1857-1914) established microbiology as a formal scientific discipline and proved what theory?",
+        "options": ["A. Cell Theory", "B. Theory of Evolution", "C. Germ Theory of Disease", "D. Theory of Biogenesis"],
+        "correctAnswer": "C. Germ Theory of Disease"
+    },
+    {
+        "id": 41,
+        "question": "Louis Pasteur developed the process of pasteurization to kill harmful bacteria in food and beverages and created the first successful vaccines for rabies and what other disease?",
+        "options": ["A. Smallpox", "B. Syphilis", "C. Anthrax", "D. Tuberculosis"],
+        "correctAnswer": "C. Anthrax"
+    },
+    {
+        "id": 42,
+        "question": "Who is known as the \"Father of Antiseptic Surgery\" for introducing the use of carbolic acid (phenol) to sterilize surgical instruments and wounds?",
+        "options": ["A. Robert Koch", "B. Joseph Lister", "C. Paul Ehrlich", "D. Alexander Fleming"],
+        "correctAnswer": "B. Joseph Lister"
+    },
+    {
+        "id": 43,
+        "question": "What is the set of criteria developed by Robert Koch for linking a specific microorganism to a specific disease?",
+        "options": ["A. The Operon Model", "B. The \"One Gene, One Enzyme\" Hypothesis", "C. Koch's Postulates", "D. The Germ Theory"],
+        "correctAnswer": "C. Koch's Postulates"
+    },
+    {
+        "id": 44,
+        "question": "Who laid the groundwork for immunology by developing the first successful vaccine against smallpox?",
+        "options": ["A. Robert Koch", "B. Louis Pasteur", "C. Edward Jenner", "D. Paul Ehrlich"],
+        "correctAnswer": "C. Edward Jenner"
+    },
+    {
+        "id": 45,
+        "question": "What era focused on the development of methods for treating infectious diseases and is known as the Second Golden Age of Microbiology?",
+        "options": ["A. The Age of Spontaneous Generation", "B. The Age of Molecular Genetics", "C. The First Golden Age", "D. The Era of Chemotherapy"],
+        "correctAnswer": "D. The Era of Chemotherapy"
+    },
+    {
+        "id": 46,
+        "question": "Who pioneered chemotherapy with the concept of a \"magic bullet\" and discovered Salvarsan, the first effective drug for treating syphilis?",
+        "options": ["A. Alexander Fleming", "B. Robert Koch", "C. Paul Ehrlich", "D. Joseph Lister"],
+        "correctAnswer": "C. Paul Ehrlich"
+    },
+    {
+        "id": 47,
+        "question": "What was the first antibiotic discovered by Alexander Fleming in 1928?",
+        "options": ["A. Salvarsan", "B. Carbolic Acid", "C. Penicillin", "D. Streptomycin"],
+        "correctAnswer": "C. Penicillin"
+    },
+    {
+        "id": 48,
+        "question": "What is the current era of microbiology, defined by the study of microbes at a genetic and molecular level?",
+        "options": ["A. The Second Golden Age", "B. The Age of Genomics", "C. The Age of Molecular Genetics", "D. The Age of Chemotherapy"],
+        "correctAnswer": "C. The Age of Molecular Genetics"
+    },
+    {
+        "id": 49,
+        "question": "George W. Beadle and Edward L. Tatum are credited with proposing what hypothesis?",
+        "options": ["A. The double helix structure of DNA", "B. The operon model", "C. That DNA is the genetic material", "D. The \"one gene, one enzyme\" hypothesis"],
+        "correctAnswer": "D. The \"one gene, one enzyme\" hypothesis"
+    },
+    {
+        "id": 50,
+        "question": "Joshua Lederberg and Edward L. Tatum discovered that bacteria can sexually reproduce and transfer genetic information through what process?",
+        "options": ["A. Transduction", "B. Transformation", "C. Conjugation", "D. Binary Fission"],
+        "correctAnswer": "C. Conjugation"
+    },
+    {
+        "id": 51,
+        "question": "Prokaryotes are defined as unicellular organisms that lack which of the following?",
+        "options": ["A. Cell wall", "B. Plasma membrane", "C. Ribosomes", "D. A true nucleus and other membrane-bound organelles"],
+        "correctAnswer": "D. A true nucleus and other membrane-bound organelles"
+    },
+    {
+        "id": 52,
+        "question": "What are the two domains of life that constitute the prokaryotes?",
+        "options": ["A. Eukarya and Protista", "B. Bacteria and Fungi", "C. Bacteria and Archaea", "D. Monera and Protista"],
+        "correctAnswer": "C. Bacteria and Archaea"
+    },
+    {
+        "id": 53,
+        "question": "Domain Archaea is comprised of prokaryotes that often live in extreme environments and are known as what?",
+        "options": ["A. Oligotrophs", "B. Pathogens", "C. Extremophiles", "D. Obligate anaerobes"],
+        "correctAnswer": "C. Extremophiles"
+    },
+    {
+        "id": 54,
+        "question": "What is the typical diameter range for prokaryotic cells?",
+        "options": ["A. 10 to 100 µm", "B. 5 to 10 µm", "C. 0.2 to 2.0 µm", "D. 2 to 8 µm"],
+        "correctAnswer": "C. 0.2 to 2.0 µm"
+    },
+    {
+        "id": 55,
+        "question": "The small size of prokaryotic cells provides a high ratio that is advantageous for efficient nutrient uptake and waste elimination. What is this ratio?",
+        "options": ["A. Mass-to-density ratio", "B. Surface-area-to-volume ratio", "C. Length-to-width ratio", "D. Time-to-metabolism ratio"],
+        "correctAnswer": "B. Surface-area-to-volume ratio"
+    },
+    {
+        "id": 56,
+        "question": "Most bacteria maintain a single, consistent shape and are described as what?",
+        "options": ["A. Pleomorphic", "B. Monomorphic", "C. Spirilla", "D. Vibrios"],
+        "correctAnswer": "B. Monomorphic"
+    },
+    {
+        "id": 57,
+        "question": "Bacteria that can exhibit multiple shapes, such as Rhizobium and Corynebacterium, are described as what?",
+        "options": ["A. Monomorphic", "B. Pleomorphic", "C. Diplococci", "D. Streptobacilli"],
+        "correctAnswer": "B. Pleomorphic"
+    },
+    {
+        "id": 58,
+        "question": "What is the shape classification for spherical bacteria?",
+        "options": ["A. Bacillus", "B. Spirilla", "C. Coccus", "D. Vibrios"],
+        "correctAnswer": "C. Coccus"
+    },
+    {
+        "id": 59,
+        "question": "Rod-shaped bacteria are classified as what?",
+        "options": ["A. Coccus", "B. Bacillus", "C. Spirochetes", "D. Tetrads"],
+        "correctAnswer": "B. Bacillus"
+    },
+    {
+        "id": 60,
+        "question": "The spiral category of prokaryotic cell shapes includes the rigid spiral structures known as spirilla, the flexible spiral structures known as spirochetes, and what comma-shaped bacteria?",
+        "options": ["A. Bacilli", "B. Cocci", "C. Vibrios", "D. Tetrads"],
+        "correctAnswer": "C. Vibrios"
+    },
+    {
+        "id": 61,
+        "question": "A bacterial arrangement of cells in chains is indicated by what prefix?",
+        "options": ["A. Diplo-", "B. Staphylo-", "C. Strepto-", "D. Tetrads"],
+        "correctAnswer": "C. Strepto-"
+    },
+    {
+        "id": 62,
+        "question": "The glycocalyx, or \"sugar coat,\" is a sticky, gelatinous polymer composed of polysaccharides, polypeptides, or both. What is its neatly organized form called?",
+        "options": ["A. Slime layer", "B. Biofilm", "C. Capsule", "D. Flagellum"],
+        "correctAnswer": "C. Capsule"
+    },
+    {
+        "id": 63,
+        "question": "Which form of the glycocalyx is an unorganized layer that helps bacteria adhere to surfaces, forming biofilms?",
+        "options": ["A. Capsule", "B. Slime layer", "C. Fimbriae", "D. Pili"],
+        "correctAnswer": "B. Slime layer"
+    },
+    {
+        "id": 64,
+        "question": "The glycocalyx enhances bacterial virulence by protecting pathogens from what part of the host's body?",
+        "options": ["A. Digestive enzymes", "B. Immune system", "C. Antibiotics", "D. Phagocytosis"],
+        "correctAnswer": "B. Immune system"
+    },
+    {
+        "id": 65,
+        "question": "What are the long, filamentous appendages responsible for bacterial motility?",
+        "options": ["A. Pili", "B. Fimbriae", "C. Archaella", "D. Flagella"],
+        "correctAnswer": "D. Flagella"
+    },
+    {
+        "id": 66,
+        "question": "What is the long, helical structure of the flagellum made of?",
+        "options": ["A. Peptidoglycan", "B. Flagellin", "C. Mycolic acid", "D. Polysaccharides"],
+        "correctAnswer": "B. Flagellin"
+    },
+    {
+        "id": 67,
+        "question": "What term describes the movement of motile bacteria toward or away from chemical stimuli?",
+        "options": ["A. Phototaxis", "B. Taxis", "C. Chemotaxis", "D. Motility"],
+        "correctAnswer": "C. Chemotaxis"
+    },
+    {
+        "id": 68,
+        "question": "What are the motility structures in archaea that are analogous to bacterial flagella?",
+        "options": ["A. Fimbriae", "B. Pili", "C. Archaella", "D. Axial filaments"],
+        "correctAnswer": "C. Archaella"
+    },
+    {
+        "id": 69,
+        "question": "What are the specialized motility structures found in spirochetes, located between the cell wall and an outer sheath, allowing for a corkscrew-like motion?",
+        "options": ["A. Flagella", "B. Axial Filaments (endoflagella)", "C. Pili", "D. Fimbriae"],
+        "correctAnswer": "B. Axial Filaments (endoflagella)"
+    },
+    {
+        "id": 70,
+        "question": "Short, hair-like structures involved in attachment to surfaces and other cells are called what?",
+        "options": ["A. Pili", "B. Fimbriae", "C. Axial filaments", "D. Flagella"],
+        "correctAnswer": "B. Fimbriae"
+    },
+    {
+        "id": 71,
+        "question": "Which structures are longer and fewer than fimbriae and are involved in conjugation, the transfer of DNA between bacterial cells?",
+        "options": ["A. Fimbriae", "B. Archaella", "C. Pili", "D. Axial filaments"],
+        "correctAnswer": "C. Pili"
+    },
+    {
+        "id": 72,
+        "question": "The bacterial cell wall is primarily composed of what mesh-like polymer that provides structural strength and shape?",
+        "options": ["A. Lipopolysaccharides (LPS)", "B. Chitin", "C. Cellulose", "D. Peptidoglycan"],
+        "correctAnswer": "D. Peptidoglycan"
+    },
+    {
+        "id": 73,
+        "question": "Peptidoglycan consists of repeating units of N-acetylglucosamine (NAG) and what other compound?",
+        "options": ["A. Teichoic acid", "B. Mycolic acid", "C. N-acetylmuramic acid (NAM)", "D. Hopanoids"],
+        "correctAnswer": "C. N-acetylmuramic acid (NAM)"
+    },
+    {
+        "id": 74,
+        "question": "The cell wall is a target for which common class of antibiotics?",
+        "options": ["A. Tetracycline", "B. Penicillin", "C. Erythromycin", "D. Salvarsan"],
+        "correctAnswer": "B. Penicillin"
+    },
+    {
+        "id": 75,
+        "question": "Which type of bacteria possesses a thick peptidoglycan layer interspersed with teichoic acids?",
+        "options": ["A. Gram-Negative Bacteria", "B. Acid-Fast Bacteria", "C. Gram-Positive Bacteria", "D. Mycoplasma"],
+        "correctAnswer": "C. Gram-Positive Bacteria"
+    },
+    {
+        "id": 76,
+        "question": "Gram-negative bacteria have a thin peptidoglycan layer located between the inner plasma membrane and an outer membrane. What does the outer membrane contain?",
+        "options": ["A. Teichoic acids", "B. Lipopolysaccharides (LPS)", "C. Mycolic acids", "D. Sterols"],
+        "correctAnswer": "B. Lipopolysaccharides (LPS)"
+    },
+    {
+        "id": 77,
+        "question": "What type of staining technique is used to distinguish between gram-positive and gram-negative bacteria based on their cell wall structure?",
+        "options": ["A. Simple stain", "B. Differential staining", "C. Acid-fast stain", "D. Negative stain"],
+        "correctAnswer": "B. Differential staining"
+    },
+    {
+        "id": 78,
+        "question": "In the Gram stain procedure, what is the role of the primary stain (Crystal Violet)?",
+        "options": ["A. Stains gram-negative cells pink/red.", "B. Stains all cells purple.", "C. Forms the CV-I complex.", "D. Dissolves the outer membrane."],
+        "correctAnswer": "B. Stains all cells purple."
+    },
+    {
+        "id": 79,
+        "question": "What is the mordant used in the Gram stain procedure?",
+        "options": ["A. Safranin", "B. Alcohol/Acetone", "C. Iodine Solution", "D. Carbolfuchsin"],
+        "correctAnswer": "C. Iodine Solution"
+    },
+    {
+        "id": 80,
+        "question": "Why do gram-positive cells retain the Crystal Violet-Iodine (CV-I) complex during the decolorization step?",
+        "options": ["A. The outer membrane dissolves.", "B. The thin peptidoglycan allows the complex to escape.", "C. The decolorizer dehydrates the thick peptidoglycan, trapping the CV-I complex.", "D. The teichoic acids neutralize the decolorizer."],
+        "correctAnswer": "C. The decolorizer dehydrates the thick peptidoglycan, trapping the CV-I complex."
+    },
+    {
+        "id": 81,
+        "question": "Which counterstain is used to stain the now colorless gram-negative cells pink or red?",
+        "options": ["A. Crystal Violet", "B. Iodine", "C. Safranin", "D. Carbolfuchsin"],
+        "correctAnswer": "C. Safranin"
+    },
+    {
+        "id": 82,
+        "question": "Which genus of bacteria lacks a cell wall entirely, making them resistant to antibiotics like penicillin?",
+        "options": ["A. Mycobacterium", "B. Mycoplasma", "C. Nocardia", "D. Bacillus"],
+        "correctAnswer": "B. Mycoplasma"
+    },
+    {
+        "id": 83,
+        "question": "Acid-fast bacteria like Mycobacterium and Nocardia have a cell wall with a high lipid content due to the presence of what specific substance?",
+        "options": ["A. Teichoic acids", "B. Pseudopeptidoglycan", "C. Mycolic acids", "D. Lipopolysaccharides"],
+        "correctAnswer": "C. Mycolic acids"
+    },
+    {
+        "id": 84,
+        "question": "What component is lacking in the cell walls of Archaea, distinguishing them from bacteria?",
+        "options": ["A. S-layers", "B. Glycoprotein", "C. Pseudopeptidoglycan", "D. Peptidoglycan"],
+        "correctAnswer": "D. Peptidoglycan"
+    },
+    {
+        "id": 85,
+        "question": "The plasma membrane of prokaryotic cells is a selectively permeable phospholipid bilayer that may contain which stabilizing compounds, instead of sterols?",
+        "options": ["A. Mycolic acids", "B. Hopanoids", "C. Peptidoglycan", "D. Teichoic acids"],
+        "correctAnswer": "B. Hopanoids"
+    },
+    {
+        "id": 86,
+        "question": "What is the gel-like substance inside the plasma membrane that is the site of many metabolic reactions and houses the cell's genetic material?",
+        "options": ["A. Nucleoid", "B. Cytoplasm", "C. Plasma membrane", "D. Endospore"],
+        "correctAnswer": "B. Cytoplasm"
+    },
+    {
+        "id": 87,
+        "question": "The region where the single, circular bacterial chromosome resides is known as the what?",
+        "options": ["A. Nucleus", "B. Nucleolus", "C. Nucleoid", "D. Cytoplasm"],
+        "correctAnswer": "C. Nucleoid"
+    },
+    {
+        "id": 88,
+        "question": "Small, circular, double-stranded DNA molecules separate from the chromosome that often carry genes for antibiotic resistance are called what?",
+        "options": ["A. Ribosomes", "B. Inclusions", "C. Endospores", "D. Plasmids"],
+        "correctAnswer": "D. Plasmids"
+    },
+    {
+        "id": 89,
+        "question": "What is the size (in S units) of prokaryotic ribosomes, which are the sites of protein synthesis?",
+        "options": ["A. 80S", "B. 70S", "C. 50S", "D. 30S"],
+        "correctAnswer": "B. 70S"
+    },
+    {
+        "id": 90,
+        "question": "Prokaryotic ribosomes are a target for which class of antibiotics?",
+        "options": ["A. Penicillin", "B. Tetracycline and erythromycin", "C. Salvarsan", "D. Carbolic acid"],
+        "correctAnswer": "B. Tetracycline and erythromycin"
+    },
+    {
+        "id": 91,
+        "question": "What is the function of metachromatic granules (Volutin) as intracellular storage deposits in bacteria like Corynebacterium diphtheriae?",
+        "options": ["A. Store lipids", "B. Store inorganic phosphate", "C. Store sulfur", "D. Store glycogen and starch"],
+        "correctAnswer": "B. Store inorganic phosphate"
+    },
+    {
+        "id": 92,
+        "question": "What are the inclusions that contain the RuBisCO enzyme for carbon fixation in autotrophic bacteria?",
+        "options": ["A. Gas Vacuoles", "B. Magnetosomes", "C. Carboxysomes", "D. Sulfur Granules"],
+        "correctAnswer": "C. Carboxysomes"
+    },
+    {
+        "id": 93,
+        "question": "Endospores are highly durable, dormant structures formed by certain gram-positive bacteria of which two genera?",
+        "options": ["A. Streptococcus and Staphylococcus", "B. Mycobacterium and Nocardia", "C. Bacillus and Clostridium", "D. Escherichia and Salmonella"],
+        "correctAnswer": "C. Bacillus and Clostridium"
+    },
+    {
+        "id": 94,
+        "question": "The process of forming an endospore is called what?",
+        "options": ["A. Germination", "B. Binary fission", "C. Sporulation", "D. Conjugation"],
+        "correctAnswer": "C. Sporulation"
+    },
+    {
+        "id": 95,
+        "question": "Based on genetic analysis, particularly rRNA sequences, which of the following is one of the three domains of life?",
+        "options": ["A. Monera", "B. Protista", "C. Bacteria", "D. Fungi"],
+        "correctAnswer": "C. Bacteria"
+    },
+    {
+        "id": 96,
+        "question": "What characteristic is used to distinguish the Domain Bacteria from the Domain Archaea?",
+        "options": ["A. All are prokaryotic.", "B. Bacteria have peptidoglycan in their cell walls; Archaea lack it.", "C. Archaea are unicellular.", "D. Bacteria are often extremophiles."],
+        "correctAnswer": "B. Bacteria have peptidoglycan in their cell walls; Archaea lack it."
+    },
+    {
+        "id": 97,
+        "question": "Which phylum of Gram-Negative Bacteria is the largest, containing many medically significant pathogens such as Escherichia coli and Salmonella?",
+        "options": ["A. Phylum Cyanobacteria", "B. Phylum Spirochaetes", "C. Phylum Proteobacteria", "D. Phylum Chlamydiae"],
+        "correctAnswer": "C. Phylum Proteobacteria"
+    },
+    {
+        "id": 98,
+        "question": "Rickettsia (typhus) and nitrogen-fixers like Rhizobium belong to which class of Proteobacteria?",
+        "options": ["A. Betaproteobacteria", "B. Gammaproteobacteria", "C. Alphaproteobacteria", "D. Deltaproteobacteria"],
+        "correctAnswer": "C. Alphaproteobacteria"
+    },
+    {
+        "id": 99,
+        "question": "Which phylum of Nonproteobacteria includes obligate intracellular pathogens such as Chlamydia trachomatis?",
+        "options": ["A. Phylum Cyanobacteria", "B. Phylum Spirochaetes", "C. Phylum Bacteroidetes", "D. Phylum Chlamydiae"],
+        "correctAnswer": "D. Phylum Chlamydiae"
+    },
+    {
+        "id": 100,
+        "question": "The Gram-Positive Bacteria phylum Actinobacteria is known for including antibiotic-producers, like Streptomyces, and pathogens with high G+C content, such as what genus?",
+        "options": ["A. Clostridium", "B. Staphylococcus", "C. Mycoplasma", "D. Mycobacterium"],
+        "correctAnswer": "D. Mycobacterium"
+    },
+    {
+        "id": 101,
+        "question": "Eukaryotes are organisms whose cells contain a nucleus enclosed within what?",
+        "options": ["A. Cell wall", "B. Capsule", "C. Membranes", "D. Cytoplasm"],
+        "correctAnswer": "C. Membranes"
+    },
+    {
+        "id": 102,
+        "question": "A key characteristic of eukaryotic cells is the presence of various what that perform specific functions?",
+        "options": ["A. Plasmids", "B. Chromosomes", "C. Membrane-bound organelles", "D. Nucleoids"],
+        "correctAnswer": "C. Membrane-bound organelles"
+    },
+    {
+        "id": 103,
+        "question": "What complex network in eukaryotic cells provides structural support, facilitates intracellular transport, and assists in cell division?",
+        "options": ["A. Plasma Membrane", "B. Nuclear Membrane", "C. Cytoskeleton", "D. Rough ER"],
+        "correctAnswer": "C. Cytoskeleton"
+    },
+    {
+        "id": 104,
+        "question": "Eukaryotic cells are typically much larger than prokaryotic cells, ranging from what diameter?",
+        "options": ["A. 0.2 to 2.0 µm", "B. 5 to 50 μm", "C. 10 to 100 µm", "D. 2 to 8 µm"],
+        "correctAnswer": "C. 10 to 100 µm"
+    },
+    {
+        "id": 105,
+        "question": "The nuclear structure in eukaryotes is described as a true nucleus, consisting of a nuclear membrane and what other structure?",
+        "options": ["A. Nucleoid", "B. Nucleoli", "C. Plasmids", "D. Endospore"],
+        "correctAnswer": "B. Nucleoli"
+    },
+    {
+        "id": 106,
+        "question": "Which of the following is an example of a membrane-enclosed organelle present in eukaryotes?",
+        "options": ["A. Nucleoid", "B. Ribosomes", "C. Cytoskeleton", "D. Mitochondria"],
+        "correctAnswer": "D. Mitochondria"
+    },
+    {
+        "id": 107,
+        "question": "What is the complexity difference between prokaryotic and eukaryotic flagella?",
+        "options": ["A. Prokaryotic flagella are simpler, consisting of two protein building blocks.", "B. Eukaryotic flagella are simpler, consisting of a single microtubule.", "C. Prokaryotic flagella are complex, consisting of multiple microtubules.", "D. Eukaryotic flagella lack protein."],
+        "correctAnswer": "A. Prokaryotic flagella are simpler, consisting of two protein building blocks."
+    },
+    {
+        "id": 108,
+        "question": "How is the cell wall of a eukaryote, when present, chemically described compared to a bacterial cell wall?",
+        "options": ["A. Chemically complex (includes peptidoglycan).", "B. Chemically simple (includes cellulose and chitin).", "C. Always absent.", "D. Contains mycolic acids."],
+        "correctAnswer": "B. Chemically simple (includes cellulose and chitin)."
+    },
+    {
+        "id": 109,
+        "question": "Unlike the prokaryotic plasma membrane, the eukaryotic plasma membrane is distinguished by the presence of what components that serve as receptors?",
+        "options": ["A. Peptidoglycan", "B. Hopanoids", "C. Sterols and carbohydrates", "D. Teichoic acids"],
+        "correctAnswer": "C. Sterols and carbohydrates"
+    },
+    {
+        "id": 110,
+        "question": "What unique characteristic of the eukaryotic cytoplasm involves the movement of the cytoplasm within the cell?",
+        "options": ["A. Cytoskeleton (MreB)", "B. Cytoplasmic streaming", "C. Glycocalyx formation", "D. Plasmolysis"],
+        "correctAnswer": "B. Cytoplasmic streaming"
+    },
+    {
+        "id": 111,
+        "question": "What is the size (in S units) of eukaryotic ribosomes found freely in the cytoplasm or attached to the rough ER?",
+        "options": ["A. 70S", "B. 80S", "C. 50S", "D. 30S"],
+        "correctAnswer": "B. 80S"
+    },
+    {
+        "id": 112,
+        "question": "The size of ribosomes found in eukaryotic organelles, such as mitochondria and chloroplasts, is what?",
+        "options": ["A. 80S", "B. 70S", "C. 50S", "D. 30S"],
+        "correctAnswer": "B. 70S"
+    },
+    {
+        "id": 113,
+        "question": "Eukaryotic cells have multiple linear chromosomes that are associated with what type of proteins?",
+        "options": ["A. Flagellin", "B. Histones", "C. Capsomeres", "D. Invasins"],
+        "correctAnswer": "B. Histones"
+    },
+    {
+        "id": 114,
+        "question": "Cell division in eukaryotic cells involves what process?",
+        "options": ["A. Binary fission", "B. Conjugation", "C. Mitosis", "D. Sporulation"],
+        "correctAnswer": "C. Mitosis"
+    },
+    {
+        "id": 115,
+        "question": "Sexual recombination in eukaryotic cells involves what process?",
+        "options": ["A. Binary fission", "B. Conjugation", "C. Mitosis", "D. Meiosis"],
+        "correctAnswer": "D. Meiosis"
+    },
+    {
+        "id": 116,
+        "question": "Both eukaryotic flagella and cilia share what specific internal structural pattern?",
+        "options": ["A. A single central microtubule", "B. A \"9+2\" structure", "C. A random arrangement of protein subunits", "D. A propeller-like arrangement"],
+        "correctAnswer": "B. A \"9+2\" structure"
+    },
+    {
+        "id": 117,
+        "question": "What is the primary component of the cell walls of fungi?",
+        "options": ["A. Cellulose", "B. Peptidoglycan", "C. Chitin", "D. Mycolic acid"],
+        "correctAnswer": "C. Chitin"
+    },
+    {
+        "id": 118,
+        "question": "Which component primarily makes up yeast cell walls, providing strength and playing a role in host immune system interaction?",
+        "options": ["A. Peptidoglycan", "B. Mycolic acids", "C. Glucan and mannan", "D. Sterols"],
+        "correctAnswer": "C. Glucan and mannan"
+    },
+    {
+        "id": 119,
+        "question": "The sticky outer layer in animal cells, which aids in cell protection, recognition, and adhesion (since they lack a cell wall), is known as what?",
+        "options": ["A. Plasma membrane", "B. Cytoskeleton", "C. Glycocalyx", "D. Lysosome"],
+        "correctAnswer": "C. Glycocalyx"
+    },
+    {
+        "id": 120,
+        "question": "What organelle is surrounded by the nuclear envelope and contains the cell's genetic material in chromosomes?",
+        "options": ["A. Nucleoid", "B. Nucleus", "C. Mitochondrion", "D. Golgi complex"],
+        "correctAnswer": "B. Nucleus"
+    },
+    {
+        "id": 121,
+        "question": "Which part of the endoplasmic reticulum is studded with ribosomes and synthesizes proteins for secretion or incorporation into membranes?",
+        "options": ["A. Smooth ER", "B. Golgi Complex", "C. Rough ER", "D. Mitochondrion"],
+        "correctAnswer": "C. Rough ER"
+    },
+    {
+        "id": 122,
+        "question": "The Smooth ER lacks ribosomes and is involved in which two main functions?",
+        "options": ["A. Protein synthesis and transport", "B. Lipid synthesis and detoxification", "C. ATP production and DNA replication", "D. Phagocytosis and waste breakdown"],
+        "correctAnswer": "B. Lipid synthesis and detoxification"
+    },
+    {
+        "id": 123,
+        "question": "What organelle is composed of stacked sacs called cisternae and modifies, sorts, and packages proteins and lipids?",
+        "options": ["A. Endoplasmic Reticulum", "B. Mitochondrion", "C. Lysosome", "D. Golgi Complex"],
+        "correctAnswer": "D. Golgi Complex"
+    },
+    {
+        "id": 124,
+        "question": "What membrane-bound vesicles contain digestive enzymes that break down macromolecules, old cell parts, and microorganisms?",
+        "options": ["A. Peroxisomes", "B. Lysosomes", "C. Chloroplasts", "D. Vacuoles"],
+        "correctAnswer": "B. Lysosomes"
+    },
+    {
+        "id": 125,
+        "question": "What is the primary function of the double-membraned organelles known as mitochondria?",
+        "options": ["A. Lipid synthesis", "B. Site of photosynthesis", "C. Primary sites of ATP production via cellular respiration", "D. Detoxification of the cell"],
+        "correctAnswer": "C. Primary sites of ATP production via cellular respiration"
+    },
+    {
+        "id": 126,
+        "question": "Mitochondria and chloroplasts both contain their own DNA and 70S ribosomes and replicate by what process?",
+        "options": ["A. Mitosis", "B. Meiosis", "C. Binary fission", "D. Conjugation"],
+        "correctAnswer": "C. Binary fission"
+    },
+    {
+        "id": 127,
+        "question": "Where are chloroplasts found, and what is their function?",
+        "options": ["A. Found in all eukaryotic cells; package proteins.", "B. Found in plant and algal cells; sites of photosynthesis.", "C. Found in animal cells; involved in lipid synthesis.", "D. Found in fungal cells; provide structural support."],
+        "correctAnswer": "B. Found in plant and algal cells; sites of photosynthesis."
+    },
+    {
+        "id": 128,
+        "question": "What organelle consists of a pair of centrioles and is crucial for cell division by forming the mitotic spindle?",
+        "options": ["A. Peroxisome", "B. Nucleus", "C. Mitochondrion", "D. Centrosome"],
+        "correctAnswer": "D. Centrosome"
+    },
+    {
+        "id": 129,
+        "question": "The main function of plasmids in prokaryotes is to carry genes that can provide what kind of traits?",
+        "options": ["A. Traits for cellular respiration", "B. Advantageous traits, such as antibiotic resistance", "C. Traits for photosynthesis", "D. Traits for cell wall synthesis"],
+        "correctAnswer": "B. Advantageous traits, such as antibiotic resistance"
+    },
+    {
+        "id": 130,
+        "question": "The major structural difference between the prokaryotic nucleoid and the eukaryotic nucleus is that the DNA in prokaryotes is not enclosed within what?",
+        "options": ["A. Cell wall", "B. Ribosome", "C. Membrane", "D. Peptidoglycan"],
+        "correctAnswer": "C. Membrane"
+    },
+    {
+        "id": 131,
+        "question": "Why is the presence of compartments in eukaryotic cells considered an advantage?",
+        "options": ["A. It makes processes faster since molecules can move more quickly.", "B. It allows different processes to happen in separate, organized, and efficient areas.", "C. It allows transcription and translation to occur simultaneously.", "D. It makes the cell smaller for a higher surface-area-to-volume ratio."],
+        "correctAnswer": "B. It allows different processes to happen in separate, organized, and efficient areas."
+    },
+    {
+        "id": 132,
+        "question": "Which organisms have cell walls primarily composed of cellulose, giving them rigidity and support?",
+        "options": ["A. Fungi", "B. Algae", "C. Bacteria", "D. Animals"],
+        "correctAnswer": "B. Algae"
+    },
+    {
+        "id": 133,
+        "question": "What is the nutritional classification of fungi?",
+        "options": ["A. They are photoautotrophs.", "B. They are chemoheterotrophs that obtain nutrients by absorption.", "C. They are obligate intracellular parasites.", "D. They ingest others for energy."],
+        "correctAnswer": "B. They are chemoheterotrophs that obtain nutrients by absorption."
+    },
+    {
+        "id": 134,
+        "question": "The cell membranes of fungi contain what type of molecules?",
+        "options": ["A. Peptidoglycan", "B. Mycolic acids", "C. Sterols", "D. Glucan"],
+        "correctAnswer": "C. Sterols"
+    },
+    {
+        "id": 135,
+        "question": "Fungi can exist as both yeasts (at 37°C) and molds (at 25°C) and are referred to as what?",
+        "options": ["A. Opportunistic", "B. Dimorphic", "C. Systemic", "D. Obligate"],
+        "correctAnswer": "B. Dimorphic"
+    },
+    {
+        "id": 136,
+        "question": "How do fungi reproduce?",
+        "options": ["A. Asexually by binary fission.", "B. Only sexually by conjugation.", "C. Both sexually and asexually by forming spores.", "D. Only asexually by schizogony."],
+        "correctAnswer": "C. Both sexually and asexually by forming spores."
+    },
+    {
+        "id": 137,
+        "question": "What are the asexual spores that are not contained in a sac?",
+        "options": ["A. Sporangiospores", "B. Zygospores", "C. Ascospores", "D. Conidiospores"],
+        "correctAnswer": "D. Conidiospores"
+    },
+    {
+        "id": 138,
+        "question": "Which stage of fungal sexual reproduction involves the fusion of cytoplasm?",
+        "options": ["A. Karyogamy", "B. Meiosis", "C. Plasmogamy", "D. Sporulation"],
+        "correctAnswer": "C. Plasmogamy"
+    },
+    {
+        "id": 139,
+        "question": "What is the classification of fungi that includes Cryptococcus neoformans (a pathogenic fungus) and is classified by club-shaped sexual reproductive structures?",
+        "options": ["A. Zygomycota", "B. Ascomycota", "C. Basidiomycota", "D. Microsporidia"],
+        "correctAnswer": "C. Basidiomycota"
+    },
+    {
+        "id": 140,
+        "question": "Fungal diseases that are deep within the body, such as Histoplasmosis, are classified as what type of mycoses?",
+        "options": ["A. Subcutaneous", "B. Cutaneous", "C. Systemic", "D. Opportunistic"],
+        "correctAnswer": "C. Systemic"
+    },
+    {
+        "id": 141,
+        "question": "The fungal diseases that affect hair, skin, and nails, such as Tinea pedis (athlete's foot), are classified as what type of mycoses?",
+        "options": ["A. Systemic", "B. Subcutaneous", "C. Cutaneous", "D. Opportunistic"],
+        "correctAnswer": "C. Cutaneous"
+    },
+    {
+        "id": 142,
+        "question": "What is the nutritional classification of algae?",
+        "options": ["A. Chemoheterotrophs", "B. Photoautotrophs", "C. Obligate intracellular parasites", "D. Chemolithotrophs"],
+        "correctAnswer": "B. Photoautotrophs"
+    },
+    {
+        "id": 143,
+        "question": "Algae are responsible for producing approximately what percentage of the Earth's oxygen?",
+        "options": ["A. 10%", "B. 50%", "C. 80%", "D. 100%"],
+        "correctAnswer": "C. 80%"
+    },
+    {
+        "id": 144,
+        "question": "Which type of algae is the source of agar and carrageenan?",
+        "options": ["A. Brown Algae", "B. Red Algae", "C. Green Algae", "D. Diatoms"],
+        "correctAnswer": "B. Red Algae"
+    },
+    {
+        "id": 145,
+        "question": "Which type of algae has cell walls made of pectin and silica?",
+        "options": ["A. Red Algae", "B. Dinoflagellates", "C. Diatoms", "D. Green Algae"],
+        "correctAnswer": "C. Diatoms"
+    },
+    {
+        "id": 146,
+        "question": "What are the organisms that can produce neurotoxins causing \"red tides\" and illnesses like paralytic shellfish poisoning (PSP)?",
+        "options": ["A. Diatoms", "B. Brown Algae", "C. Dinoflagellates", "D. Green Algae"],
+        "correctAnswer": "C. Dinoflagellates"
+    },
+    {
+        "id": 147,
+        "question": "The feeding and growing stage of a protozoan is known as what?",
+        "options": ["A. Cyst", "B. Trophozoite", "C. Endospore", "D. Virion"],
+        "correctAnswer": "B. Trophozoite"
+    },
+    {
+        "id": 148,
+        "question": "Protozoa can reproduce asexually by fission, budding, or what process involving multiple nuclear divisions?",
+        "options": ["A. Conjugation", "B. Karyogamy", "C. Schizogony", "D. Plasmogamy"],
+        "correctAnswer": "C. Schizogony"
+    },
+    {
+        "id": 149,
+        "question": "Which group of protozoa, characterized by a lack of mitochondria, includes Giardia intestinalis (giardiasis)?",
+        "options": ["A. Euglenozoa", "B. Amoebae", "C. Apicomplexa", "D. Excavata"],
+        "correctAnswer": "D. Excavata"
+    },
+    {
+        "id": 150,
+        "question": "What group of non-motile protozoa includes Plasmodium (malaria) and Toxoplasma gondii?",
+        "options": ["A. Excavata", "B. Euglenozoa", "C. Amoebae", "D. Apicomplexa"],
+        "correctAnswer": "D. Apicomplexa"
+    },
+    {
+        "id": 151,
+        "question": "Who reported in 1892 that the organism causing mosaic disease of tobacco passed through filters fine enough to stop all known bacteria, though he was not aware it was a virus?",
+        "options": ["A. Wendell Stanley", "B. Louis Pasteur", "C. Dmitri Ivanovski", "D. Robert Koch"],
+        "correctAnswer": "C. Dmitri Ivanovski"
+    },
+    {
+        "id": 152,
+        "question": "What term, derived from Latin, meaning \"poison,\" was used to describe filterable infectious agents by the 1930s?",
+        "options": ["A. Virion", "B. Contagium vivum fluidum", "C. Viroid", "D. Virus"],
+        "correctAnswer": "D. Virus"
+    },
+    {
+        "id": 153,
+        "question": "Who isolated the tobacco mosaic virus (TMV) in 1935, demonstrating it could be crystallized like a chemical compound?",
+        "options": ["A. Wendell Stanley", "B. Dmitri Ivanovski", "C. Alexander Fleming", "D. Paul Ehrlich"],
+        "correctAnswer": "A. Wendell Stanley"
+    },
+    {
+        "id": 154,
+        "question": "Why are viruses not considered living outside of host cells?",
+        "options": ["A. They have both DNA and RNA.", "B. They are too large to be considered living.", "C. They are inert outside host cells.", "D. They possess enzymes for metabolism."],
+        "correctAnswer": "C. They are inert outside host cells."
+    },
+    {
+        "id": 155,
+        "question": "What is a key distinguishing characteristic of viruses regarding their genetic material?",
+        "options": ["A. They always contain both DNA and RNA.", "B. They always contain single-stranded DNA.", "C. They contain either DNA or RNA as nucleic acid, but never both.", "D. They contain only linear RNA."],
+        "correctAnswer": "C. They contain either DNA or RNA as nucleic acid, but never both."
+    },
+    {
+        "id": 156,
+        "question": "The protein coat that surrounds the viral nucleic acid is called what?",
+        "options": ["A. Envelope", "B. Capsomere", "C. Capsid", "D. Spike"],
+        "correctAnswer": "C. Capsid"
+    },
+    {
+        "id": 157,
+        "question": "What is the term for the lipid, protein, and carbohydrate structure that sometimes encloses the viral capsid?",
+        "options": ["A. Envelope", "B. Capsomere", "C. Spike", "D. Glycocalyx"],
+        "correctAnswer": "A. Envelope"
+    },
+    {
+        "id": 158,
+        "question": "Viruses must infect a host cell to replicate because they lack what for metabolism?",
+        "options": ["A. A protein coat", "B. A plasma membrane", "C. Enzymes for metabolism, including those for protein synthesis and ATP generation.", "D. Nucleic acid"],
+        "correctAnswer": "C. Enzymes for metabolism, including those for protein synthesis and ATP generation."
+    },
+    {
+        "id": 159,
+        "question": "Unlike typical bacteria and Rickettsias/Chlamydias, viruses lack which key cell structure?",
+        "options": ["A. Plasma Membrane", "B. Ribosomes", "C. DNA", "D. Protein Coat"],
+        "correctAnswer": "A. Plasma Membrane"
+    },
+    {
+        "id": 160,
+        "question": "Which characteristic is shared by viruses and Rickettsias/Chlamydias but not by typical bacteria?",
+        "options": ["A. Possess Both DNA and RNA", "B. Intracellular Parasite", "C. Binary Fission", "D. Sensitive to Antibiotics"],
+        "correctAnswer": "B. Intracellular Parasite"
+    },
+    {
+        "id": 161,
+        "question": "Which infectious agent is capable of binary fission?",
+        "options": ["A. Viruses", "B. Rickettsias/Chlamydias", "C. Prions", "D. Viroids"],
+        "correctAnswer": "B. Rickettsias/Chlamydias"
+    },
+    {
+        "id": 162,
+        "question": "Viruses pass through bacteriological filters, while Rickettsias/Chlamydias and typical bacteria generally do not. What physical property does this relate to?",
+        "options": ["A. Shape", "B. Host Range", "C. Size", "D. Metabolism"],
+        "correctAnswer": "C. Size"
+    },
+    {
+        "id": 163,
+        "question": "Which of the infectious agents (Typical Bacteria, Rickettsias/Chlamydias, or Viruses) do not possess both DNA and RNA?",
+        "options": ["A. Typical Bacteria", "B. Rickettsias/Chlamydias", "C. Viruses", "D. All possess both DNA and RNA"],
+        "correctAnswer": "C. Viruses"
+    },
+    {
+        "id": 164,
+        "question": "Which characteristic is absent in viruses, indicating their reliance on a host cell for survival?",
+        "options": ["A. Plasma Membrane and ATP-Generating Metabolism", "B. Plasma Membrane and Ribosomes", "C. ATP-Generating Metabolism and Ribosomes", "D. DNA and RNA"],
+        "correctAnswer": "C. ATP-Generating Metabolism and Ribosomes"
+    },
+    {
+        "id": 165,
+        "question": "Rickettsias/Chlamydias and typical bacteria are sensitive to antibiotics, but which infectious agent is not?",
+        "options": ["A. Typical Bacteria", "B. Rickettsias/Chlamydias", "C. Viruses", "D. All are sensitive to antibiotics"],
+        "correctAnswer": "C. Viruses"
+    },
+    {
+        "id": 166,
+        "question": "Viruses are sensitive to which host-produced defense mechanism, unlike typical bacteria and Rickettsias/Chlamydias?",
+        "options": ["A. Antibiotics", "B. Antiseptics", "C. Interferon", "D. Phagocytosis"],
+        "correctAnswer": "C. Interferon"
+    },
+    {
+        "id": 167,
+        "question": "What determines the host range of a virus?",
+        "options": ["A. The size of the virus.", "B. The shape of the virus.", "C. The virus's specific attachment requirements and the availability of cellular factors for viral multiplication.", "D. The type of nucleic acid."],
+        "correctAnswer": "C. The virus's specific attachment requirements and the availability of cellular factors for viral multiplication."
+    },
+    {
+        "id": 168,
+        "question": "For animal viruses, where are the receptor sites for attachment found on the host cell?",
+        "options": ["A. Cell wall", "B. Fimbriae", "C. Plasma membrane", "D. Flagella"],
+        "correctAnswer": "C. Plasma membrane"
+    },
+    {
+        "id": 169,
+        "question": "What are viruses that specifically infect bacteria called?",
+        "options": ["A. Animal viruses", "B. Bacteriophages (Phages)", "C. Virions", "D. Prions"],
+        "correctAnswer": "B. Bacteriophages (Phages)"
+    },
+    {
+        "id": 170,
+        "question": "Phage therapy, which uses bacteriophages to treat bacterial infections, shows promise for treating what specific concern?",
+        "options": ["A. Viral infections", "B. Fungal infections", "C. Antibiotic-resistant infections", "D. Genetic disorders"],
+        "correctAnswer": "C. Antibiotic-resistant infections"
+    },
+    {
+        "id": 171,
+        "question": "A fully developed, infectious viral particle composed of nucleic acid surrounded by a protein coat, found outside a host cell, is known as what?",
+        "options": ["A. Capsomere", "B. Prophage", "C. Virion", "D. Viroid"],
+        "correctAnswer": "C. Virion"
+    },
+    {
+        "id": 172,
+        "question": "Viruses are classified by their type of nucleic acid (DNA or RNA) and differences in their what?",
+        "options": ["A. Size", "B. Host range", "C. Protein coats", "D. Spikes"],
+        "correctAnswer": "C. Protein coats"
+    },
+    {
+        "id": 173,
+        "question": "What are the protein subunits that make up the viral capsid?",
+        "options": ["A. Spikes", "B. Capsomeres", "C. Pili", "D. Flagellin"],
+        "correctAnswer": "B. Capsomeres"
+    },
+    {
+        "id": 174,
+        "question": "Some enveloped viruses have carbohydrate-protein complexes that project from the surface and help in attachment to host cells. What are these complexes called?",
+        "options": ["A. Capsomeres", "B. Plaques", "C. Spikes", "D. Fimbriae"],
+        "correctAnswer": "C. Spikes"
+    },
+    {
+        "id": 175,
+        "question": "Viruses can evade host antibodies and the immune system by doing what to their surface proteins, as seen in the influenza virus?",
+        "options": ["A. Synthesizing them more quickly", "B. Encasing them in a capsule", "C. Mutating them", "D. Inhibiting their synthesis"],
+        "correctAnswer": "C. Mutating them"
+    },
+    {
+        "id": 176,
+        "question": "Which morphological type of virus resembles long rods, with the nucleic acid inside a hollow, cylindrical capsid?",
+        "options": ["A. Polyhedral Viruses", "B. Complex Viruses", "C. Helical Viruses", "D. Spherical Viruses"],
+        "correctAnswer": "C. Helical Viruses"
+    },
+    {
+        "id": 177,
+        "question": "The influenza virus is an example of which morphological type of virus?",
+        "options": ["A. Enveloped helical", "B. Complex", "C. Polyhedral", "D. Naked helical"],
+        "correctAnswer": "A. Enveloped helical"
+    },
+    {
+        "id": 178,
+        "question": "Which morphological type of virus has complicated structures and includes bacteriophages (with polyhedral heads and helical tails)?",
+        "options": ["A. Helical Viruses", "B. Polyhedral Viruses", "C. Enveloped Viruses", "D. Complex Viruses"],
+        "correctAnswer": "D. Complex Viruses"
+    },
+    {
+        "id": 179,
+        "question": "In modern viral taxonomy, what ending is used for virus family names?",
+        "options": ["A. -virus", "B. -ales", "C. -viridae", "D. -phage"],
+        "correctAnswer": "C. -viridae"
+    },
+    {
+        "id": 180,
+        "question": "A viral species is defined as a group of viruses sharing the same genetic information and what other characteristic?",
+        "options": ["A. Envelope structure", "B. Capsid shape", "C. Host range", "D. Lethal dose"],
+        "correctAnswer": "C. Host range"
+    },
+    {
+        "id": 181,
+        "question": "Why do viruses require living cells for growth and multiplication?",
+        "options": ["A. They are too small.", "B. They lack a cell wall.", "C. They cannot multiply outside a living host cell.", "D. They are sensitive to interferon."],
+        "correctAnswer": "C. They cannot multiply outside a living host cell."
+    },
+    {
+        "id": 182,
+        "question": "The method used to culture bacteriophages in liquid or solid media, where the destruction of bacterial cells forms clearings, is called what?",
+        "options": ["A. Cytopathic effect (CPE)", "B. Cell culture", "C. Plaque method", "D. Embryonated egg culture"],
+        "correctAnswer": "C. Plaque method"
+    },
+    {
+        "id": 183,
+        "question": "Plaque concentrations are measured as what unit?",
+        "options": ["A. ID50", "B. LD50", "C. Plaque-forming units (PFU)", "D. Colony-forming units (CFU)"],
+        "correctAnswer": "C. Plaque-forming units (PFU)"
+    },
+    {
+        "id": 184,
+        "question": "Growing animal viruses in embryonated eggs is used for growing viruses for what product?",
+        "options": ["A. Antibiotics", "B. Toxoids", "C. Vaccines", "D. Antivirals"],
+        "correctAnswer": "C. Vaccines"
+    },
+    {
+        "id": 185,
+        "question": "In cell cultures, a visible deterioration of cells caused by a virus is known as what?",
+        "options": ["A. Latent infection", "B. Cytopathic effect (CPE)", "C. Persistent infection", "D. Plaque formation"],
+        "correctAnswer": "B. Cytopathic effect (CPE)"
+    },
+    {
+        "id": 186,
+        "question": "Which type of cell line, such as the HeLa cell line, is used in cell cultures for growing animal viruses because they are \"immortal\"?",
+        "options": ["A. Primary", "B. Diploid", "C. Continuous", "D. Cancer"],
+        "correctAnswer": "C. Continuous"
+    },
+    {
+        "id": 187,
+        "question": "The two mechanisms by which bacteriophages multiply are the lytic cycle and what other cycle?",
+        "options": ["A. Budding cycle", "B. Biosynthesis cycle", "C. Lysogenic cycle", "D. Replication cycle"],
+        "correctAnswer": "C. Lysogenic cycle"
+    },
+    {
+        "id": 188,
+        "question": "What is the first stage of the lytic cycle for bacteriophages?",
+        "options": ["A. Penetration", "B. Maturation", "C. Attachment", "D. Release"],
+        "correctAnswer": "C. Attachment"
+    },
+    {
+        "id": 189,
+        "question": "During the biosynthesis stage of the lytic cycle, what happens to the host DNA?",
+        "options": ["A. It is replicated along with the viral DNA.", "B. It is integrated as a prophage.", "C. It is degraded.", "D. It is converted to RNA."],
+        "correctAnswer": "C. It is degraded."
+    },
+    {
+        "id": 190,
+        "question": "The final stage of the lytic cycle, where the host cell breaks open, releasing new virions, is called what?",
+        "options": ["A. Maturation", "B. Penetration", "C. Lysis (Release)", "D. Lysogeny"],
+        "correctAnswer": "C. Lysis (Release)"
+    },
+    {
+        "id": 191,
+        "question": "In the lysogenic cycle, the viral DNA incorporates into the host's DNA and remains dormant as what?",
+        "options": ["A. Virion", "B. Plasmid", "C. Prophage", "D. Viroid"],
+        "correctAnswer": "C. Prophage"
+    },
+    {
+        "id": 192,
+        "question": "Which result of lysogeny alters the host's properties, such as producing toxins?",
+        "options": ["A. Immunity to reinfection", "B. Specialized transduction", "C. Phage conversion", "D. Latency"],
+        "correctAnswer": "C. Phage conversion"
+    },
+    {
+        "id": 193,
+        "question": "How do animal viruses attach to host cells?",
+        "options": ["A. Tail fibers attach to cell wall proteins.", "B. Attachment sites are plasma membrane proteins and glycoproteins.", "C. Viral DNA is injected into the host cell.", "D. Capsid enters by endocytosis."],
+        "correctAnswer": "B. Attachment sites are plasma membrane proteins and glycoproteins."
+    },
+    {
+        "id": 194,
+        "question": "How does the animal virus capsid enter the host cell during the entry stage?",
+        "options": ["A. Through a specialized injection mechanism.", "B. By a corkscrew-like motion.", "C. By receptor-mediated endocytosis or fusion.", "D. By lysing the host cell."],
+        "correctAnswer": "C. By receptor-mediated endocytosis or fusion."
+    },
+    {
+        "id": 195,
+        "question": "What is the term for the enzymatic removal of the capsid proteins, which is required for animal virus multiplication but not for bacteriophages?",
+        "options": ["A. Penetration", "B. Uncoating", "C. Maturation", "D. Biosynthesis"],
+        "correctAnswer": "B. Uncoating"
+    },
+    {
+        "id": 196,
+        "question": "Where does the biosynthesis of DNA viruses generally occur in the host cell?",
+        "options": ["A. Cytoplasm", "B. Nucleus", "C. Plasma membrane", "D. Endoplasmic reticulum"],
+        "correctAnswer": "B. Nucleus"
+    },
+    {
+        "id": 197,
+        "question": "What is the outcome of lysogeny in bacteriophage multiplication that is analogous to latency, slow viral infections, and cancer in animal viruses?",
+        "options": ["A. Host cell is lysed", "B. Latency; slow viral infections; cancer", "C. Lysogeny", "D. Uncoating"],
+        "correctAnswer": "B. Latency; slow viral infections; cancer"
+    },
+    {
+        "id": 198,
+        "question": "How are enveloped animal viruses released from the host cell?",
+        "options": ["A. They rupture the plasma membrane.", "B. They are released via host cell rupture.", "C. They bud out", "D. Through specialized transduction."],
+        "correctAnswer": "C. They bud out"
+    },
+    {
+        "id": 199,
+        "question": "Which type of virus uses reverse transcriptase to convert their RNA into DNA, which then integrates as a provirus?",
+        "options": ["A. DNA Viruses", "B. Retroviruses", "C. RNA Viruses", "D. Oncogenic Viruses"],
+        "correctAnswer": "B. Retroviruses"
+    },
+    {
+        "id": 200,
+        "question": "What are the infectious proteins that cause transmissible spongiform encephalopathies (TSES)?",
+        "options": ["A. Viroids", "B. Virusoids", "C. Prions", "D. Retroviruses"],
+        "correctAnswer": "C. Prions"
+    },
+    {
+        "id": 201,
+        "question": "What is the scientific study of disease, which focuses on etiology, pathogenesis, and structural/functional changes?",
+        "options": ["A. Epidemiology", "B. Infection", "C. Pathology", "D. Immunology"],
+        "correctAnswer": "C. Pathology"
+    },
+    {
+        "id": 202,
+        "question": "The cause of a disease is known as its what?",
+        "options": ["A. Pathogenesis", "B. Etiology", "C. Syndrome", "D. Virulence"],
+        "correctAnswer": "B. Etiology"
+    },
+    {
+        "id": 203,
+        "question": "The development and progression of a disease is referred to as its what?",
+        "options": ["A. Etiology", "B. Pathology", "C. Pathogenesis", "D. Virulence"],
+        "correctAnswer": "C. Pathogenesis"
+    },
+    {
+        "id": 204,
+        "question": "What is defined as the invasion or colonization of the body by pathogenic microorganisms?",
+        "options": ["A. Disease", "B. Infection", "C. Syndrome", "D. Pathogenesis"],
+        "correctAnswer": "B. Infection"
+    },
+    {
+        "id": 205,
+        "question": "An abnormality where part or all of the body cannot perform normal functions is known as what?",
+        "options": ["A. Infection", "B. Pathogenesis", "C. Disease", "D. Etiology"],
+        "correctAnswer": "C. Disease"
+    },
+    {
+        "id": 206,
+        "question": "Microbial populations begin to establish before birth through which microbial environment?",
+        "options": ["A. The skin microbiome", "B. The placental microbiome", "C. The gut microbiome", "D. The oral microbiome"],
+        "correctAnswer": "B. The placental microbiome"
+    },
+    {
+        "id": 207,
+        "question": "What type of bacteria becomes predominant in the newborn's intestine due to the mother's influence?",
+        "options": ["A. Staphylococcus", "B. Escherichia coli", "C. Lactobacilli", "D. Clostridium"],
+        "correctAnswer": "C. Lactobacilli"
+    },
+    {
+        "id": 208,
+        "question": "Which type of symbiotic relationship is characterized by one organism benefiting while the other is unaffected?",
+        "options": ["A. Mutualism", "B. Parasitism", "C. Commensalism", "D. Opportunism"],
+        "correctAnswer": "C. Commensalism"
+    },
+    {
+        "id": 209,
+        "question": "The relationship between Staphylococcus epidermidis on the skin and its human host is an example of which symbiotic relationship?",
+        "options": ["A. Mutualism", "B. Parasitism", "C. Commensalism", "D. Opportunism"],
+        "correctAnswer": "C. Commensalism"
+    },
+    {
+        "id": 210,
+        "question": "Which symbiotic relationship involves both organisms benefiting, such as E. coli synthesizing vitamin K in the large intestine?",
+        "options": ["A. Commensalism", "B. Parasitism", "C. Mutualism", "D. Opportunism"],
+        "correctAnswer": "C. Mutualism"
+    },
+    {
+        "id": 211,
+        "question": "A relationship where one organism benefits at the expense of another, such as pathogenic bacteria or Influenza viruses, is known as what?",
+        "options": ["A. Commensalism", "B. Parasitism", "C. Mutualism", "D. Opportunism"],
+        "correctAnswer": "B. Parasitism"
+    },
+    {
+        "id": 212,
+        "question": "Normally harmless microbes that cause disease if they access different body sites or if the host's immune system is compromised are known as what?",
+        "options": ["A. Normal Microbiota", "B. Transient Microbiota", "C. Opportunistic Pathogens", "D. Primary Pathogens"],
+        "correctAnswer": "C. Opportunistic Pathogens"
+    },
+    {
+        "id": 213,
+        "question": "What is the set of criteria used for determining the causative agent of infectious diseases?",
+        "options": ["A. Germ Theory", "B. Redi's Experiment", "C. Koch's Postulates", "D. The Etiology of Disease"],
+        "correctAnswer": "C. Koch's Postulates"
+    },
+    {
+        "id": 214,
+        "question": "According to Koch's Postulates, the microorganism must be found in abundance in all organisms suffering from the disease, but not in what other group?",
+        "options": ["A. Healthy organisms", "B. Carriers", "C. Animals with zoonoses", "D. Opportunistic hosts"],
+        "correctAnswer": "A. Healthy organisms"
+    },
+    {
+        "id": 215,
+        "question": "What is the second step of Koch's Postulates after finding the microorganism in a diseased organism?",
+        "options": ["A. Cause disease in a healthy host.", "B. Re-isolate and identify the microorganism.", "C. Isolate and grow the microorganism in pure culture.", "D. Examine structural changes."],
+        "correctAnswer": "C. Isolate and grow the microorganism in pure culture."
+    },
+    {
+        "id": 216,
+        "question": "Which term refers to the subjective changes experienced by a patient, such as pain?",
+        "options": ["A. Signs", "B. Syndrome", "C. Symptoms", "D. Lesions"],
+        "correctAnswer": "C. Symptoms"
+    },
+    {
+        "id": 217,
+        "question": "Objective changes observable by a physician, such as fever or lesions, are known as what?",
+        "options": ["A. Symptoms", "B. Signs", "C. Syndrome", "D. Etiology"],
+        "correctAnswer": "B. Signs"
+    },
+    {
+        "id": 218,
+        "question": "A specific group of symptoms and signs that consistently accompany a particular disease is called what?",
+        "options": ["A. Etiology", "B. Pathogenesis", "C. Syndrome", "D. Infection"],
+        "correctAnswer": "C. Syndrome"
+    },
+    {
+        "id": 219,
+        "question": "Diseases that are transmitted from an infected person to another (e.g., chickenpox) are known as what?",
+        "options": ["A. Noncommunicable Diseases", "B. Contagious Diseases", "C. Communicable Diseases", "D. Sporadic Diseases"],
+        "correctAnswer": "C. Communicable Diseases"
+    },
+    {
+        "id": 220,
+        "question": "Highly communicable diseases that spread easily, such as measles, are known as what type of disease?",
+        "options": ["A. Contagious Diseases", "B. Noncommunicable Diseases", "C. Endemic Diseases", "D. Chronic Diseases"],
+        "correctAnswer": "A. Contagious Diseases"
+    },
+    {
+        "id": 221,
+        "question": "Diseases that are not spread between hosts, but are caused by opportunistic microorganisms or those introduced from the environment (e.g., tetanus), are known as what?",
+        "options": ["A. Communicable Diseases", "B. Contagious Diseases", "C. Noncommunicable Diseases", "D. Epidemic Diseases"],
+        "correctAnswer": "C. Noncommunicable Diseases"
+    },
+    {
+        "id": 222,
+        "question": "What is the number of new cases of a disease in a population during a specific time period called?",
+        "options": ["A. Prevalence", "B. Incidence", "C. Mortality Rate", "D. Morbidity Rate"],
+        "correctAnswer": "B. Incidence"
+    },
+    {
+        "id": 223,
+        "question": "What is the total number of cases (new and existing) of a disease at a given time?",
+        "options": ["A. Incidence", "B. Prevalence", "C. Morbidity Rate", "D. Mortality Rate"],
+        "correctAnswer": "B. Prevalence"
+    },
+    {
+        "id": 224,
+        "question": "A disease that occurs only occasionally, such as typhoid fever, is classified as what?",
+        "options": ["A. Endemic Disease", "B. Epidemic Disease", "C. Sporadic Disease", "D. Pandemic Disease"],
+        "correctAnswer": "C. Sporadic Disease"
+    },
+    {
+        "id": 225,
+        "question": "A disease that is constantly present in a population, such as the common cold, is classified as what?",
+        "options": ["A. Sporadic Disease", "B. Epidemic Disease", "C. Endemic Disease", "D. Pandemic Disease"],
+        "correctAnswer": "C. Endemic Disease"
+    },
+    {
+        "id": 226,
+        "question": "What is the classification of a disease where many cases occur in a short period?",
+        "options": ["A. Endemic Disease", "B. Pandemic Disease", "C. Epidemic Disease", "D. Chronic Disease"],
+        "correctAnswer": "C. Epidemic Disease"
+    },
+    {
+        "id": 227,
+        "question": "A worldwide epidemic disease, such as AIDS, is classified as what?",
+        "options": ["A. Epidemic Disease", "B. Endemic Disease", "C. Pandemic Disease", "D. Acute Disease"],
+        "correctAnswer": "C. Pandemic Disease"
+    },
+    {
+        "id": 228,
+        "question": "A disease with a rapid onset and short duration, such as influenza, is classified as what?",
+        "options": ["A. Chronic Disease", "B. Latent Disease", "C. Acute Disease", "D. Systemic Disease"],
+        "correctAnswer": "C. Acute Disease"
+    },
+    {
+        "id": 229,
+        "question": "What is the classification for a disease that develops slowly and lasts for long periods, such as tuberculosis?",
+        "options": ["A. Acute Disease", "B. Latent Disease", "C. Chronic Disease", "D. Local Infection"],
+        "correctAnswer": "C. Chronic Disease"
+    },
+    {
+        "id": 230,
+        "question": "A disease in which the causative agent remains inactive but can reactivate later (e.g., shingles, cold sores) is known as what?",
+        "options": ["A. Acute Disease", "B. Chronic Disease", "C. Latent Disease", "D. Systemic Disease"],
+        "correctAnswer": "C. Latent Disease"
+    },
+    {
+        "id": 231,
+        "question": "An infection that is limited to a small area, such as boils, is classified as what?",
+        "options": ["A. Systemic Infection", "B. Local Infection", "C. Primary Infection", "D. Secondary Infection"],
+        "correctAnswer": "B. Local Infection"
+    },
+    {
+        "id": 232,
+        "question": "What is a systemic infection that is spread throughout the body via blood or lymph, such as measles?",
+        "options": ["A. Local Infection", "B. Primary Infection", "C. Secondary Infection", "D. Systemic Infection"],
+        "correctAnswer": "D. Systemic Infection"
+    },
+    {
+        "id": 233,
+        "question": "What is the term for a toxic inflammatory condition resulting from the spread of microbes or toxins?",
+        "options": ["A. Toxemia", "B. Viremia", "C. Sepsis", "D. Septicemia"],
+        "correctAnswer": "C. Sepsis"
+    },
+    {
+        "id": 234,
+        "question": "The presence of toxins in the blood is known as what?",
+        "options": ["A. Sepsis", "B. Septicemia", "C. Toxemia", "D. Viremia"],
+        "correctAnswer": "C. Toxemia"
+    },
+    {
+        "id": 235,
+        "question": "What is the initial acute infection that causes the illness?",
+        "options": ["A. Secondary Infection", "B. Latent Infection", "C. Primary Infection", "D. Opportunistic Infection"],
+        "correctAnswer": "C. Primary Infection"
+    },
+    {
+        "id": 236,
+        "question": "An infection caused by opportunistic pathogens after a primary infection weakens defenses (e.g., pneumonia following influenza) is known as what?",
+        "options": ["A. Local Infection", "B. Systemic Infection", "C. Secondary Infection", "D. Chronic Infection"],
+        "correctAnswer": "C. Secondary Infection"
+    },
+    {
+        "id": 237,
+        "question": "What is the term for the protection of a population when most individuals are immune?",
+        "options": ["A. Herd Immunity", "B. Passive Immunity", "C. Natural Resistance", "D. Innate Defense"],
+        "correctAnswer": "A. Herd Immunity"
+    },
+    {
+        "id": 238,
+        "question": "Which stage of disease development is the interval between the initial infection and the appearance of signs/symptoms, characterized by no signs or symptoms?",
+        "options": ["A. Prodromal Period", "B. Period of Illness", "C. Incubation Period", "D. Period of Decline"],
+        "correctAnswer": "C. Incubation Period"
+    },
+    {
+        "id": 239,
+        "question": "The short phase of disease development with mild symptoms, such as aches and malaise, is called what?",
+        "options": ["A. Incubation Period", "B. Period of Illness", "C. Prodromal Period", "D. Period of Decline"],
+        "correctAnswer": "C. Prodromal Period"
+    },
+    {
+        "id": 240,
+        "question": "During which stage of disease development are the signs and symptoms the most severe?",
+        "options": ["A. Prodromal Period", "B. Period of Illness", "C. Period of Decline", "D. Period of Convalescence"],
+        "correctAnswer": "B. Period of Illness"
+    },
+    {
+        "id": 241,
+        "question": "During which stage of disease development does the patient become vulnerable to secondary infections?",
+        "options": ["A. Period of Convalescence", "B. Incubation Period", "C. Prodromal Period", "D. Period of Decline"],
+        "correctAnswer": "D. Period of Decline"
+    },
+    {
+        "id": 242,
+        "question": "What is the recovery phase of disease development where strength is regained?",
+        "options": ["A. Period of Illness", "B. Period of Decline", "C. Period of Convalescence", "D. Incubation Period"],
+        "correctAnswer": "C. Period of Convalescence"
+    },
+    {
+        "id": 243,
+        "question": "A continual source of pathogens that provides conditions for survival, multiplication, and transmission is known as what?",
+        "options": ["A. Vector", "B. Fomite", "C. Reservoir of Infection", "D. Carrier"],
+        "correctAnswer": "C. Reservoir of Infection"
+    },
+    {
+        "id": 244,
+        "question": "Individuals who transmit pathogens without showing signs of illness are known as what?",
+        "options": ["A. Vectors", "B. Fomites", "C. Carriers", "D. Reservoirs"],
+        "correctAnswer": "C. Carriers"
+    },
+    {
+        "id": 245,
+        "question": "Diseases that occur in animals but can be transmitted to humans (e.g., rabies, Lyme disease) are called what?",
+        "options": ["A. Epidemics", "B. Zoonoses", "C. Pandemics", "D. HAIs"],
+        "correctAnswer": "B. Zoonoses"
+    },
+    {
+        "id": 246,
+        "question": "Which nonliving reservoir of infection provides an environment for Clostridium tetani?",
+        "options": ["A. Water", "B. Food Sources", "C. Soil", "D. Air"],
+        "correctAnswer": "C. Soil"
+    },
+    {
+        "id": 247,
+        "question": "What type of contact transmission involves the spread of pathogens via nonliving objects, such as towels or contaminated syringes?",
+        "options": ["A. Direct Contact", "B. Droplet Transmission", "C. Indirect Contact", "D. Airborne Transmission"],
+        "correctAnswer": "C. Indirect Contact"
+    },
+    {
+        "id": 248,
+        "question": "The spread of pathogens in droplet nuclei over short distances (less than 1 meter) is known as what?",
+        "options": ["A. Indirect Contact", "B. Vehicle Transmission", "C. Droplet Transmission", "D. Airborne Transmission"],
+        "correctAnswer": "C. Droplet Transmission"
+    },
+    {
+        "id": 249,
+        "question": "The spread of agents by droplet nuclei in dust that travel more than 1 meter (e.g., measles, tuberculosis) is known as what?",
+        "options": ["A. Droplet Transmission", "B. Waterborne Transmission", "C. Airborne Transmission", "D. Foodborne Transmission"],
+        "correctAnswer": "C. Airborne Transmission"
+    },
+    {
+        "id": 250,
+        "question": "What are infections acquired by patients while receiving treatment in healthcare facilities?",
+        "options": ["A. Emerging Infectious Diseases (EIDs)", "B. Noncommunicable Diseases", "C. Healthcare-Associated Infections (HAIs)", "D. Zoonoses"],
+        "correctAnswer": "C. Healthcare-Associated Infections (HAIs)"
+    },
+    {
+        "id": 251,
+        "question": "The ability of a microorganism to cause disease by overcoming host defenses is known as what?",
+        "options": ["A. Virulence", "B. Pathogenicity", "C. Etiology", "D. Adherence"],
+        "correctAnswer": "B. Pathogenicity"
+    },
+    {
+        "id": 252,
+        "question": "The degree of pathogenicity, indicating how severe the disease can be, is called what?",
+        "options": ["A. Pathogenicity", "B. Etiology", "C. Virulence", "D. Sepsis"],
+        "correctAnswer": "C. Virulence"
+    },
+    {
+        "id": 253,
+        "question": "Microbes typically leave the body via specific portals of exit, which are generally the same sites where they initially did what?",
+        "options": ["A. Caused disease", "B. Entered", "C. Multiplied", "D. Produced toxins"],
+        "correctAnswer": "B. Entered"
+    },
+    {
+        "id": 254,
+        "question": "What is the most frequent portal of entry for bacteria and viruses via the mucous membranes?",
+        "options": ["A. Gastrointestinal tract", "B. Genitourinary tract", "C. Respiratory tract", "D. Conjunctiva"],
+        "correctAnswer": "C. Respiratory tract"
+    },
+    {
+        "id": 255,
+        "question": "The parenteral route of entry occurs through what mechanism?",
+        "options": ["A. Inhalation of respiratory droplets.", "B. Ingestion of contaminated food or water.", "C. Direct tissue deposition (e.g., punctures, injections, bites).", "D. Attachment to the conjunctiva."],
+        "correctAnswer": "C. Direct tissue deposition (e.g., punctures, injections, bites)."
+    },
+    {
+        "id": 256,
+        "question": "What is the term for the number of pathogens needed to infect 50% of a population?",
+        "options": ["A. LD50", "B. PFU", "C. ID50 (Infectious Dose)", "D. CFU"],
+        "correctAnswer": "C. ID50 (Infectious Dose)"
+    },
+    {
+        "id": 257,
+        "question": "The dose needed to kill 50% of a population is known as what?",
+        "options": ["A. ID50", "B. LD50 (Lethal Dose)", "C. Virulence", "D. Pathogenicity"],
+        "correctAnswer": "B. LD50 (Lethal Dose)"
+    },
+    {
+        "id": 258,
+        "question": "What is the term for the surface molecules on pathogens (glycoproteins or lipoproteins) that bind to specific receptors on host cells?",
+        "options": ["A. Ligands (Adhesins)", "B. Invasins", "C. Toxoids", "D. Siderophores"],
+        "correctAnswer": "A. Ligands (Adhesins)"
+    },
+    {
+        "id": 259,
+        "question": "Which of the following is a structure used by pathogens for adherence to host tissues?",
+        "options": ["A. Capsule", "B. Peptidoglycan", "C. Flagella", "D. Mycolic Acid"],
+        "correctAnswer": "A. Capsule"
+    },
+    {
+        "id": 260,
+        "question": "Communities of microorganisms that adhere to surfaces, share nutrients, and resist disinfectants and antibiotics are known as what?",
+        "options": ["A. Biofilms", "B. Granules", "C. Plaques", "D. Syncytium"],
+        "correctAnswer": "A. Biofilms"
+    },
+    {
+        "id": 261,
+        "question": "What is the function of the glycocalyx material that forms a protective capsule around a pathogen?",
+        "options": ["A. It attracts nutrients.", "B. It increases virulence by resisting phagocytosis.", "C. It allows for motility.", "D. It produces toxins."],
+        "correctAnswer": "B. It increases virulence by resisting phagocytosis."
+    },
+    {
+        "id": 262,
+        "question": "The M Protein in Streptococcus pyogenes acts as a cell wall component that resists what host defense mechanism?",
+        "options": ["A. Digestive enzymes", "B. Phagocytosis", "C. Mycolic Acid", "D. Coagulases"],
+        "correctAnswer": "B. Phagocytosis"
+    },
+    {
+        "id": 263,
+        "question": "The presence of Mycolic Acid in Mycobacterium tuberculosis helps it resist what process by phagocytes?",
+        "options": ["A. Phagocytosis", "B. Digestion", "C. Adherence", "D. Antibiotic action"],
+        "correctAnswer": "B. Digestion"
+    },
+    {
+        "id": 264,
+        "question": "Which exoenzyme secreted by bacteria converts fibrinogen to fibrin, forming clots that protect the bacteria?",
+        "options": ["A. Kinases", "B. Hyaluronidase", "C. Collagenase", "D. Coagulases"],
+        "correctAnswer": "D. Coagulases"
+    },
+    {
+        "id": 265,
+        "question": "The exoenzymes that break down fibrin clots, such as streptokinase, are known as what?",
+        "options": ["A. Coagulases", "B. Collagenases", "C. Kinases", "D. Hyaluronidases"],
+        "correctAnswer": "C. Kinases"
+    },
+    {
+        "id": 266,
+        "question": "Which exoenzyme aids in tissue spread by hydrolyzing hyaluronic acid?",
+        "options": ["A. Coagulases", "B. Collagenase", "C. Kinases", "D. Hyaluronidase"],
+        "correctAnswer": "D. Hyaluronidase"
+    },
+    {
+        "id": 267,
+        "question": "The exoenzyme that breaks down collagen, facilitating spread (e.g., gas gangrene), is called what?",
+        "options": ["A. Coagulase", "B. Kinase", "C. Collagenase", "D. Hyaluronidase"],
+        "correctAnswer": "C. Collagenase"
+    },
+    {
+        "id": 268,
+        "question": "What are the proteins used by bacteria to rearrange actin filaments, leading to their engulfment into host cells?",
+        "options": ["A. Adhesins", "B. Exoenzymes", "C. Invasins", "D. Siderophores"],
+        "correctAnswer": "C. Invasins"
+    },
+    {
+        "id": 269,
+        "question": "What are the proteins secreted by bacteria to bind and sequester iron from host iron-transport proteins?",
+        "options": ["A. Invasins", "B. Exoenzymes", "C. Toxins", "D. Siderophores"],
+        "correctAnswer": "D. Siderophores"
+    },
+    {
+        "id": 270,
+        "question": "The ability of a microbe to produce poisonous substances is known as what?",
+        "options": ["A. Virulence", "B. Pathogenicity", "C. Toxigenicity", "D. Etiology"],
+        "correctAnswer": "C. Toxigenicity"
+    },
+    {
+        "id": 271,
+        "question": "Exotoxins are metabolic products of what type of cell?",
+        "options": ["A. Dormant cell", "B. Lysed cell", "C. Dying cell", "D. Growing cell"],
+        "correctAnswer": "D. Growing cell"
+    },
+    {
+        "id": 272,
+        "question": "Chemically, exotoxins are proteins, usually with which two parts?",
+        "options": ["A. Lipid A and core polysaccharide", "B. A-B", "C. DNA and RNA", "D. Carbohydrate and sterol"],
+        "correctAnswer": "B. A-B"
+    },
+    {
+        "id": 273,
+        "question": "How is the toxicity of exotoxins generally classified?",
+        "options": ["A. Low; large lethal dose", "B. Low; small lethal dose", "C. High; large lethal dose", "D. High; small lethal dose"],
+        "correctAnswer": "D. High; small lethal dose"
+    },
+    {
+        "id": 274,
+        "question": "With the exception of staphylococcal enterotoxin, how are most exotoxins generally characterized in terms of heat stability?",
+        "options": ["A. Stable; can withstand autoclaving.", "B. Unstable; destroyed at 60-80°C", "C. Stable; not destroyed by boiling.", "D. Unstable; destroyed by freezing."],
+        "correctAnswer": "B. Unstable; destroyed at 60-80°C"
+    },
+    {
+        "id": 275,
+        "question": "Exotoxins can be converted to what to immunize against the toxin?",
+        "options": ["A. Antitoxin", "B. Toxoids", "C. Endotoxin", "D. Vaccine"],
+        "correctAnswer": "B. Toxoids"
+    },
+    {
+        "id": 276,
+        "question": "Which type of toxin is specific for a particular cell structure or function, such as affecting nerves?",
+        "options": ["A. Endotoxin", "B. Lipid A", "C. Exotoxin", "D. Superantigen"],
+        "correctAnswer": "C. Exotoxin"
+    },
+    {
+        "id": 277,
+        "question": "Which type of exotoxin stimulates excessive immune responses?",
+        "options": ["A. A-B Toxins", "B. Membrane-Disrupting Toxins", "C. Superantigens", "D. Neurotoxins"],
+        "correctAnswer": "C. Superantigens"
+    },
+    {
+        "id": 278,
+        "question": "Where are endotoxins present in Gram-negative bacteria?",
+        "options": ["A. In the cytoplasm as a metabolic product.", "B. In the LPS of the outer membrane.", "C. As a secreted protein product.", "D. In the cell wall peptidoglycan."],
+        "correctAnswer": "B. In the LPS of the outer membrane."
+    },
+    {
+        "id": 279,
+        "question": "Chemically, what portion of the LPS in Gram-negative bacteria is the endotoxin?",
+        "options": ["A. Core polysaccharide", "B. O polysaccharide", "C. Protein portion", "D. Lipid portion (lipid A)"],
+        "correctAnswer": "D. Lipid portion (lipid A)"
+    },
+    {
+        "id": 280,
+        "question": "Endotoxins have what level of toxicity and what size lethal dose?",
+        "options": ["A. High; small lethal dose.", "B. Low; small lethal dose.", "C. High; considerably larger lethal dose.", "D. Low; considerably larger lethal dose."],
+        "correctAnswer": "D. Low; considerably larger lethal dose."
+    },
+    {
+        "id": 281,
+        "question": "Endotoxins are heat stable and can withstand autoclaving at which temperature and duration?",
+        "options": ["A. 60-80°C for 30 minutes", "B. 121°C for 1 hour", "C. 100°C for 10 minutes", "D. 37°C for 24 hours"],
+        "correctAnswer": "B. 121°C for 1 hour"
+    },
+    {
+        "id": 282,
+        "question": "A general effect of endotoxins is that they are what-producing?",
+        "options": ["A. Neurotoxin-producing", "B. Cytotoxin-producing", "C. Fever-Producing", "D. Exotoxin-producing"],
+        "correctAnswer": "C. Fever-Producing"
+    },
+    {
+        "id": 283,
+        "question": "How do endotoxins induce fever (pyrogenic response)?",
+        "options": ["A. They directly act as a fever agent.", "B. They inhibit the hypothalamus.", "C. They induce macrophages to produce cytokines, which reset the body's \"thermostat.\"", "D. They destroy red blood cells."],
+        "correctAnswer": "C. They induce macrophages to produce cytokines, which reset the body's \"thermostat.\""
+    },
+    {
+        "id": 284,
+        "question": "The integration of bacteriophage DNA into bacterial genomes, leading to new pathogenic traits in lysogenic bacteria, is known as what?",
+        "options": ["A. Phage transduction", "B. Lysogenic conversion", "C. Specialized transduction", "D. Gene therapy"],
+        "correctAnswer": "B. Lysogenic conversion"
+    },
+    {
+        "id": 285,
+        "question": "Which of the following is a mechanism used by viruses to evade host defenses?",
+        "options": ["A. Producing endotoxins", "B. Intracellular growth", "C. Forming a capsule", "D. Secreting siderophores"],
+        "correctAnswer": "B. Intracellular growth"
+    },
+    {
+        "id": 286,
+        "question": "What is the term for the visible deterioration of cells caused by viral infections?",
+        "options": ["A. Syncytium Formation", "B. Cytopathic Effects (CPE)", "C. Inclusion Bodies Formation", "D. Cell Transformation"],
+        "correctAnswer": "B. Cytopathic Effects (CPE)"
+    },
+    {
+        "id": 287,
+        "question": "The aggregation of viral components that aids in the diagnosis of viral diseases (e.g., Negri bodies in rabies) is known as what?",
+        "options": ["A. Cell Transformation", "B. Syncytium Formation", "C. Inclusion Bodies Formation", "D. Interferon Production"],
+        "correctAnswer": "C. Inclusion Bodies Formation"
+    },
+    {
+        "id": 288,
+        "question": "What is the term for the fusion of infected cells to form large multinucleate cells?",
+        "options": ["A. Inclusion Bodies Formation", "B. Syncytium Formation", "C. Cell Transformation", "D. Biofilm formation"],
+        "correctAnswer": "B. Syncytium Formation"
+    },
+    {
+        "id": 289,
+        "question": "Infected cells produce alpha and beta interferons to protect what?",
+        "options": ["A. The viral genome", "B. Neighboring cells", "C. The lysosome", "D. The phagocyte"],
+        "correctAnswer": "B. Neighboring cells"
+    },
+    {
+        "id": 290,
+        "question": "Which fungal toxins inhibit protein synthesis?",
+        "options": ["A. Ergotism", "B. Saxitoxin", "C. Trichothecenes", "D. Domoic Acid"],
+        "correctAnswer": "C. Trichothecenes"
+    },
+    {
+        "id": 291,
+        "question": "Cryptococcus neoformans produces which virulence factor that resists phagocytosis?",
+        "options": ["A. An exoenzyme", "B. A superantigen", "C. A capsule", "D. Mycolic Acid"],
+        "correctAnswer": "C. A capsule"
+    },
+    {
+        "id": 292,
+        "question": "Protozoa cause disease through their presence, metabolic waste products, and what other main evasion mechanism, exemplified by Trypanosoma?",
+        "options": ["A. Capsule formation", "B. Toxin production", "C. Antigenic Variation", "D. Biofilm formation"],
+        "correctAnswer": "C. Antigenic Variation"
+    },
+    {
+        "id": 293,
+        "question": "Plasmodium (which causes malaria) utilizes what pathogenic property to cause disease?",
+        "options": ["A. Toxin production", "B. Cell Invasion (invades and ruptures red blood cells)", "C. Blockage of lymphatic circulation", "D. Neurotoxin production"],
+        "correctAnswer": "B. Cell Invasion (invades and ruptures red blood cells)"
+    },
+    {
+        "id": 294,
+        "question": "Helminths produce disease symptoms through tissue damage or what other physical mechanism?",
+        "options": ["A. Antigenic variation", "B. Neurotoxin production", "C. Large parasitic masses", "D. Secretion of siderophores"],
+        "correctAnswer": "C. Large parasitic masses"
+    },
+    {
+        "id": 295,
+        "question": "What disease is caused by Wuchereria bancrofti by blocking lymphatic circulation?",
+        "options": ["A. Trichinellosis", "B. Elephantiasis", "C. Amoebic dysentery", "D. Malaria"],
+        "correctAnswer": "B. Elephantiasis"
+    },
+    {
+        "id": 296,
+        "question": "Which algal neurotoxin causes paralytic shellfish poisoning?",
+        "options": ["A. Domoic Acid", "B. Ergotism", "C. Saxitoxin", "D. Trichothecenes"],
+        "correctAnswer": "C. Saxitoxin"
+    },
+    {
+        "id": 297,
+        "question": "Pathogens typically exit the body through secretions, excretions, or what else?",
+        "options": ["A. The parenteral route", "B. Shed tissue", "C. The skin", "D. The conjunctiva"],
+        "correctAnswer": "B. Shed tissue"
+    },
+    {
+        "id": 298,
+        "question": "Which portal of exit is used by pathogens expelled in feces (e.g., cholera, typhoid fever) or saliva (e.g., rabies)?",
+        "options": ["A. Respiratory Tract", "B. Genitourinary Tract", "C. Gastrointestinal Tract", "D. Parenteral Route"],
+        "correctAnswer": "C. Gastrointestinal Tract"
+    },
+    {
+        "id": 299,
+        "question": "Which portal of exit is used for transmission via blood, such as by biting insects or contaminated needles/syringes?",
+        "options": ["A. Gastrointestinal Tract", "B. Genitourinary Tract", "C. Mucous Membranes", "D. Parenteral Route"],
+        "correctAnswer": "D. Parenteral Route"
+    },
+    {
+        "id": 300,
+        "question": "The final step in a pathogen's goal of causing disease is usually the same as the first step, which is to do what?",
+        "options": ["A. Adhere to tissues", "B. Damage host tissues", "C. Enter/Exit the host", "D. Penetrate host defenses"],
+        "correctAnswer": "C. Enter/Exit the host"
+    }
+];
+        let currentItemIndex = 0;
+        let score = 0;
+        let answeredCorrectly = false;
+        let questionOrder = [];
+
+        // Element references
+        const quizApp = document.getElementById('quiz-app');
+        const itemList = document.getElementById('item-list');
+        const itemGrid = document.getElementById('item-grid');
+        const itemNumberSpan = document.getElementById('item-number');
+        const scoreSpan = document.getElementById('score');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const feedbackText = document.getElementById('feedback-text');
+        const nextButton = document.getElementById('next-button');
+        const resetButton = document.getElementById('reset-button');
+        const totalItemsDisplay = document.getElementById('total-items-display');
+        const totalItems = quizData.length; 
+
+        /**
+         * Shows the item selection list and hides the quiz view.
+         */
+        function showItemList() {
+            quizApp.classList.add('hidden');
+            itemList.classList.remove('hidden');
+            generateItemList();
+        }
+
+        /**
+         * Generates the grid of clickable item buttons.
+         */
+        function generateItemList() {
+            itemGrid.innerHTML = '';
+            totalItemsDisplay.textContent = totalItems;
+            
+            for (let i = 1; i <= totalItems; i++) {
+                const button = document.createElement('button');
+                button.textContent = i;
+                button.className = "glass-button px-2 py-1 rounded-md text-sm font-semibold text-white shadow-lg";
+                // Attach click handler to start quiz from selected item
+                button.onclick = () => startQuizFromItem(i);
+                itemGrid.appendChild(button);
+            }
+        }
+
+        /**
+         * Starts the quiz sequence from a specific item ID.
+         * @param {number} itemId The ID of the item to start from.
+         */
+        function startQuizFromItem(itemId) {
+            itemList.classList.add('hidden');
+            quizApp.classList.remove('hidden');
+            score = 0;
+            scoreSpan.textContent = score;
+
+            // Find the starting index
+            const startIndex = quizData.findIndex(item => item.id === itemId);
+            if (startIndex !== -1) {
+                // Slice the quizData to start from the selected index
+                questionOrder = quizData.slice(startIndex);
+                currentItemIndex = 0;
+                loadNextQuestion();
+            }
+        }
+
+        /**
+         * Loads the next question in the sequence or ends the quiz.
+         */
+        function loadNextQuestion() {
+            if (currentItemIndex >= questionOrder.length) {
+                endQuiz();
+                return;
+            }
+
+            answeredCorrectly = false;
+            feedbackText.classList.add('hidden');
+            nextButton.classList.add('hidden');
+            resetButton.textContent = "Back to Item List"; 
+            resetButton.onclick = showItemList; 
+            resetButton.classList.remove('hidden'); 
+
+            const currentItem = questionOrder[currentItemIndex];
+            itemNumberSpan.textContent = currentItem.id;
+            questionText.textContent = currentItem.question;
+            optionsContainer.innerHTML = '';
+
+            currentItem.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                // Add a data attribute to easily target the buttons for keyboard focus
+                button.setAttribute('data-option-index', index); 
+                button.className = "glass-button w-full text-left px-6 py-3 rounded-lg shadow-md hover:bg-white/25 active:bg-white/30 text-base sm:text-lg";
+                button.onclick = () => checkAnswer(button, option, currentItem.correctAnswer);
+                optionsContainer.appendChild(button);
+            });
+            // Focus on the first option button for quick keyboard selection
+            optionsContainer.querySelector('button')?.focus();
+        }
+
+        /**
+         * Checks the user's selected answer against the correct answer.
+         * @param {HTMLButtonElement} selectedButton The button element clicked by the user.
+         * @param {string} selectedAnswer The text of the selected option.
+         * @param {string} correctAnswer The text of the correct answer.
+         */
+        function checkAnswer(selectedButton, selectedAnswer, correctAnswer) {
+            if (answeredCorrectly) return;
+
+            const allButtons = optionsContainer.querySelectorAll('button');
+            allButtons.forEach(button => {
+                button.classList.add('disabled-button');
+                button.disabled = true;
+                // Remove focus to prevent unintended "Enter" key presses on a disabled button
+                button.blur(); 
+            });
+
+            if (selectedAnswer === correctAnswer) {
+                selectedButton.classList.add('correct');
+                score++;
+                scoreSpan.textContent = score;
+                feedbackText.textContent = "Correct!";
+                feedbackText.classList.remove('hidden');
+                answeredCorrectly = true;
+            } else {
+                selectedButton.classList.add('incorrect');
+                const correctButton = Array.from(allButtons).find(btn => btn.textContent === correctAnswer);
+                if (correctButton) {
+                    correctButton.classList.add('correct');
+                }
+                feedbackText.textContent = "Incorrect. The correct answer is: " + correctAnswer;
+                feedbackText.classList.remove('hidden');
+            }
+
+            nextButton.classList.remove('hidden');
+            nextButton.focus(); // Focus the next button for immediate keypress action
+            currentItemIndex++;
+        }
+
+        /**
+         * Displays the quiz completion screen.
+         */
+        function endQuiz() {
+            questionText.textContent = "Quiz Complete!";
+            optionsContainer.innerHTML = `<p class="text-center text-lg sm:text-xl">You have finished the quiz! Your final score is <span class="font-bold">${score}</span> out of ${questionOrder.length} questions answered in this session.</p>`;
+            nextButton.classList.add('hidden');
+            resetButton.textContent = "Restart/Change Item";
+            resetButton.onclick = showItemList; 
+            resetButton.classList.remove('hidden');
+        }
+
+        /**
+         * Global event listener for keyboard controls.
+         * Allows pressing Enter to proceed if the Next Button is visible.
+         */
+        document.addEventListener('keydown', (event) => {
+            // Check if the quiz is active (quiz-app is not hidden)
+            if (!quizApp.classList.contains('hidden')) {
+                // If the 'Enter' key is pressed
+                if (event.key === 'Enter') {
+                    // Check if the Next Button is visible (meaning the question has been answered)
+                    if (!nextButton.classList.contains('hidden')) {
+                        event.preventDefault(); // Prevent default browser behavior
+                        loadNextQuestion();
+                    }
+                }
+            }
+        });
+        
+        // Initial call to generate the item list when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            generateItemList();
+            showItemList(); // Default view on load
+        });
+    </script>
+</body>
+</html>
